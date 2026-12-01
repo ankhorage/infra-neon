@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/infra-neon",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Neon platform service adapter for provider-neutral Ankhorage infrastructure.",
   "license": "MIT",
   "homepage": "https://github.com/ankhorage/infra-neon#readme",

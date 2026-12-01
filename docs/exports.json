@@ -1,22 +1,278 @@
 [
   {
-    "name": "default",
+    "name": "createFetchNeonControlPlane",
     "title": null,
     "description": null,
     "isReadme": false,
     "see": [],
     "security": [],
-    "kind": "unknown",
-    "modulePath": "src/index.ts",
+    "kind": "function",
+    "modulePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
     "sourceLocation": {
-      "filePath": "src/index.ts",
-      "line": 1,
+      "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
+      "line": 13,
       "column": 1
     },
-    "exportPaths": ["src/index.ts"],
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NeonControlPlane"
+    ],
+    "signatures": [
+      {
+        "label": "(fetcher?: FetchLike) => NeonControlPlane",
+        "parameters": [
+          {
+            "name": "fetcher",
+            "type": "FetchLike",
+            "required": false,
+            "description": null
+          }
+        ],
+        "returnType": "NeonControlPlane",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createInfraAdapter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/neon/composition/createInfraAdapter.ts",
+    "sourceLocation": {
+      "filePath": "src/features/neon/composition/createInfraAdapter.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NeonAdapterOptions"
+    ],
+    "signatures": [
+      {
+        "label": "(options?: NeonAdapterOptions) => InfraServiceAdapter",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "NeonAdapterOptions",
+            "required": false,
+            "description": null
+          }
+        ],
+        "returnType": "InfraServiceAdapter",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "infraAdapterDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/constants/infra.ts",
+    "sourceLocation": {
+      "filePath": "src/constants/infra.ts",
+      "line": 4,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "NeonAdapterOptions",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/neon.ts",
+    "sourceLocation": {
+      "filePath": "src/types/neon.ts",
+      "line": 72,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NeonControlPlane"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "controlPlane",
+        "kind": "property",
+        "type": "NeonControlPlane | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NeonControlPlane",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/neon.ts",
+    "sourceLocation": {
+      "filePath": "src/types/neon.ts",
+      "line": 19,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NeonControlPlaneRequest"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "createBranchAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest & { readonly projectId: string; readonly name: string; }) => Promise<InfraResult<NeonBranch>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "createDatabaseAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string; readonly name: string; }) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "createProjectAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest & { readonly name: string; readonly regionId: string; }) => Promise<InfraResult<NeonProject>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "createRoleAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string; readonly name: string; }) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "deleteBranchAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string; }) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "deleteDatabaseAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string; readonly name: string; }) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "deleteProjectAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest & { readonly projectId: string; }) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "deleteRoleAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string; readonly name: string; }) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "listBranchesAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest & { readonly projectId: string; }) => Promise<InfraResult<readonly NeonBranch[]>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "listDatabaseNamesAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string; }) => Promise<InfraResult<readonly string[]>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "listProjectsAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest) => Promise<InfraResult<readonly NeonProject[]>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "listRoleNamesAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string; }) => Promise<InfraResult<readonly string[]>>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NeonControlPlaneRequest",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/neon.ts",
+    "sourceLocation": {
+      "filePath": "src/types/neon.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "signal",
+        "kind": "property",
+        "type": "AbortSignal | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "token",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   }
 ]

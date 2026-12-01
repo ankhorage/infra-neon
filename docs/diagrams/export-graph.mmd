@@ -1,5 +1,23 @@
 graph LR
-  module_src_index_test_ts["src/index.test.ts"]
+  module_src_constants_infra_ts["src/constants/infra.ts"]
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts["src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts"]
+  module_src_features_neon_composition_createInfraAdapter_ts["src/features/neon/composition/createInfraAdapter.ts"]
   module_src_index_ts["src/index.ts"]
-  export_default["default"]
-  module_src_index_ts --> export_default
+  module_src_infraAdapter_test_ts["src/infraAdapter.test.ts"]
+  module_src_types_neon_ts["src/types/neon.ts"]
+  export_createFetchNeonControlPlane["createFetchNeonControlPlane"]
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts --> export_createFetchNeonControlPlane
+  export_createFetchNeonControlPlane -.-> export_NeonControlPlane
+  export_createInfraAdapter["createInfraAdapter"]
+  module_src_features_neon_composition_createInfraAdapter_ts --> export_createInfraAdapter
+  export_createInfraAdapter -.-> export_NeonAdapterOptions
+  export_infraAdapterDescriptor["infraAdapterDescriptor"]
+  module_src_constants_infra_ts --> export_infraAdapterDescriptor
+  export_NeonAdapterOptions["NeonAdapterOptions"]
+  module_src_types_neon_ts --> export_NeonAdapterOptions
+  export_NeonAdapterOptions -.-> export_NeonControlPlane
+  export_NeonControlPlane["NeonControlPlane"]
+  module_src_types_neon_ts --> export_NeonControlPlane
+  export_NeonControlPlane -.-> export_NeonControlPlaneRequest
+  export_NeonControlPlaneRequest["NeonControlPlaneRequest"]
+  module_src_types_neon_ts --> export_NeonControlPlaneRequest

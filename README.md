@@ -3,11 +3,11 @@
 
 # Ankhorage Neon Infrastructure
 
-![license: MIT](././docs/badges/license.svg) ![npm: v0.0.0](././docs/badges/npm.svg) ![runtime: bun](././docs/badges/runtime.svg) ![typescript: strict](././docs/badges/typescript.svg) ![eslint: checked](././docs/badges/eslint.svg) ![prettier: checked](././docs/badges/prettier.svg) ![build: checked](././docs/badges/build.svg) ![tests: configured](././docs/badges/tests.svg) ![paradox: canonical](././docs/badges/docs.svg)
+![license: MIT](././docs/badges/license.svg) ![npm: v0.1.0](././docs/badges/npm.svg) ![runtime: bun](././docs/badges/runtime.svg) ![typescript: strict](././docs/badges/typescript.svg) ![eslint: checked](././docs/badges/eslint.svg) ![prettier: checked](././docs/badges/prettier.svg) ![build: checked](././docs/badges/build.svg) ![tests: configured](././docs/badges/tests.svg) ![paradox: warnings](././docs/badges/docs.svg)
 
-Records the repository boundary reserved for Neon-hosted PostgreSQL infrastructure.
+Implements the Neon control-plane adapter for provider-neutral Ankhorage database infrastructure.
 
-Keep ownership of future Neon infrastructure distinct from database application code and provider-neutral database contracts.
+Provision and reconcile Neon project resources while keeping database application runtime ownership separate.
 
 ## Documentation
 
@@ -15,21 +15,7 @@ Open `./docs/index.html` locally in your browser to browse the complete document
 
 ## Contributors
 
-<!-- readme: contributors -start -->
-<table>
-	<tbody>
-		<tr>
-            <td align="center">
-                <a href="https://github.com/artiphishle">
-                    <img src="https://avatars.githubusercontent.com/u/137318798?v=4" width="100;" alt="artiphishle"/>
-                    <br />
-                    <sub><b>Fabio Gartenmann</b></sub>
-                </a>
-            </td>
-		</tr>
-	<tbody>
-</table>
-<!-- readme: contributors -end -->
+<a href="https://github.com/artiphishle"><img src="https://avatars.githubusercontent.com/u/137318798?s=64" width="40" height="40" alt="artiphishle" /></a>
 
 ## Donation
 

@@ -7,37 +7,16 @@
     <style>
       :root {
         color-scheme: light;
-        font-family:
-          Inter,
-          ui-sans-serif,
-          system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          'Segoe UI',
-          sans-serif;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         background: #f5f7fb;
         color: #11203b;
       }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-      }
-      a {
-        color: #2459d3;
-        text-decoration: none;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
-      button {
-        font: inherit;
-      }
-      code,
-      pre {
-        font-family: 'SFMono-Regular', ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      a { color: #2459d3; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      button { font: inherit; }
+      code, pre { font-family: "SFMono-Regular", ui-monospace, SFMono-Regular, Menlo, monospace; }
       .layout {
         display: grid;
         grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
@@ -52,11 +31,8 @@
         max-height: 100vh;
         overflow: auto;
       }
-      .content {
-        padding: 2rem;
-      }
-      .panel,
-      .item {
+      .content { padding: 2rem; }
+      .panel, .item {
         background: #ffffff;
         border: 1px solid #d8dfec;
         border-radius: 0.9rem;
@@ -80,15 +56,12 @@
         border: 1px solid #c7d2e5;
         margin: 1rem 0 1.5rem;
       }
-      .nav-list,
-      .meta-list {
+      .nav-list, .meta-list {
         list-style: none;
         padding: 0;
         margin: 0;
       }
-      .nav-list li + li {
-        margin-top: 0.5rem;
-      }
+      .nav-list li + li { margin-top: 0.5rem; }
       .nav-button {
         width: 100%;
         display: block;
@@ -100,8 +73,7 @@
         padding: 0.55rem 0.7rem;
         text-align: left;
       }
-      .nav-button:hover,
-      .nav-button[aria-current='page'] {
+      .nav-button:hover, .nav-button[aria-current="page"] {
         background: #e8eefb;
         text-decoration: none;
       }
@@ -110,19 +82,9 @@
         color: #5e6d8c;
         margin-top: 0.15rem;
       }
-      .view[hidden] {
-        display: none;
-      }
-      .muted {
-        color: #5e6d8c;
-      }
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        padding: 0;
-        list-style: none;
-      }
+      .view[hidden] { display: none; }
+      .muted { color: #5e6d8c; }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
       .chip {
         border-radius: 999px;
         background: #e8eefb;
@@ -130,18 +92,8 @@
         padding: 0.25rem 0.65rem;
         font-size: 0.85rem;
       }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 0.8rem;
-      }
-      th,
-      td {
-        padding: 0.6rem;
-        border-bottom: 1px solid #e2e7f2;
-        text-align: left;
-        vertical-align: top;
-      }
+      table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; }
+      th, td { padding: 0.6rem; border-bottom: 1px solid #e2e7f2; text-align: left; vertical-align: top; }
       pre {
         overflow: auto;
         border-radius: 0.75rem;
@@ -149,34 +101,13 @@
         color: #e7edf7;
         padding: 1rem;
       }
-      .empty {
-        font-style: italic;
-        color: #6f7f9c;
-      }
-      .mermaid {
-        margin: 1rem 0;
-        overflow: auto;
-      }
-      details > summary {
-        cursor: pointer;
-        color: #5e6d8c;
-        font-size: 0.9rem;
-        margin-top: 0.5rem;
-        user-select: none;
-      }
+      .empty { font-style: italic; color: #6f7f9c; }
+      .mermaid { margin: 1rem 0; overflow: auto; }
+      details > summary { cursor: pointer; color: #5e6d8c; font-size: 0.9rem; margin-top: 0.5rem; user-select: none; }
       @media (max-width: 900px) {
-        .layout {
-          grid-template-columns: 1fr;
-        }
-        .sidebar {
-          position: static;
-          max-height: none;
-          border-right: 0;
-          border-bottom: 1px solid #d8dfec;
-        }
-        .content {
-          padding: 1rem;
-        }
+        .layout { grid-template-columns: 1fr; }
+        .sidebar { position: static; max-height: none; border-right: 0; border-bottom: 1px solid #d8dfec; }
+        .content { padding: 1rem; }
       }
     </style>
   </head>
@@ -185,11 +116,8 @@
       <aside class="sidebar">
         <p class="muted">Generated with Paradox</p>
         <h1>Ankhorage Neon Infrastructure</h1>
-        <p>Records the repository boundary reserved for Neon-hosted PostgreSQL infrastructure.</p>
-        <p>
-          Keep ownership of future Neon infrastructure distinct from database application code and
-          provider-neutral database contracts.
-        </p>
+        <p>Implements the Neon control-plane adapter for provider-neutral Ankhorage database infrastructure.</p>
+        <p>Provision and reconcile Neon project resources while keeping database application runtime ownership separate.</p>
         <input id="search" class="search" type="search" placeholder="Search current view" />
         <nav aria-label="Documentation sections">
           <ul class="nav-list">
@@ -199,143 +127,604 @@
                 <small>Overview, CLI, public API, diagrams</small>
               </button>
             </li>
+            <li>
+    <button class="nav-button" type="button" data-target="src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts">
+      src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts
+      <small>17 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/neon/composition/createInfraAdapter.ts">
+      src/features/neon/composition/createInfraAdapter.ts
+      <small>15 functions</small>
+    </button>
+  </li>
           </ul>
         </nav>
       </aside>
       <main class="content">
         <section id="view-home" class="view" data-view="home">
-          <section class="panel">
-            <h2>Package overview</h2>
-            <div class="summary">
-              <div><strong>1</strong><span class="muted">public exports</span></div>
-              <div><strong>0</strong><span class="muted">components</span></div>
-              <div><strong>2</strong><span class="muted">modules</span></div>
-              <div><strong>1</strong><span class="muted">entrypoints</span></div>
-            </div>
-            <h3>Entrypoints</h3>
-            <ul class="meta-list">
-              <li><code>src/index.ts</code></li>
-            </ul>
-          </section>
+          
+    <section class="panel">
+      <h2>Package overview</h2>
+      <div class="summary">
+        <div><strong>6</strong><span class="muted">public exports</span></div>
+        <div><strong>0</strong><span class="muted">components</span></div>
+        <div><strong>6</strong><span class="muted">modules</span></div>
+        <div><strong>1</strong><span class="muted">entrypoints</span></div>
+      </div>
+      <h3>Entrypoints</h3>
+      <ul class="meta-list">
+        <li><code>src/index.ts</code></li>
+      </ul>
+    </section>
 
-          <section class="panel">
-            <h2>Policy</h2>
-            <p>No documentation findings.</p>
-          </section>
-          <section class="panel">
-            <h2>Modules</h2>
-            <article class="item" data-search="src/index.test.ts">
-              <h3>src/index.test.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-              <p><strong>Exports:</strong> <span class="empty">None</span></p>
-            </article>
-            <article class="item" data-search="src/index.ts default">
-              <h3>src/index.ts</h3>
-              <p class="muted">Configured entrypoint</p>
-              <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-              <p><strong>Exports:</strong> <code>default</code></p>
-            </article>
-          </section>
-          <section class="panel">
-            <h2>Public API</h2>
-
+    
+    <section class="panel">
+    <h2>Policy findings</h2>
+    <article class="item" data-search="documentation.public-function.description warning Exported function createFetchNeonControlPlane has no documentation description. src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts">
+          <h3>documentation.public-function.description</h3>
+          <p><strong>warning</strong> — Exported function createFetchNeonControlPlane has no documentation description.</p>
+          <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:13</code></p>
+        </article><article class="item" data-search="documentation.public-function.description warning Exported function createInfraAdapter has no documentation description. src/features/neon/composition/createInfraAdapter.ts">
+          <h3>documentation.public-function.description</h3>
+          <p><strong>warning</strong> — Exported function createInfraAdapter has no documentation description.</p>
+          <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:21</code></p>
+        </article>
+  </section>
+    <section class="panel">
+      <h2>Modules</h2>
+      <article class="item" data-search="src/constants/infra.ts infraAdapterDescriptor">
+    <h3>src/constants/infra.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>infraAdapterDescriptor</code></p>
+  </article><article class="item" data-search="src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts src/types/neon.ts createFetchNeonControlPlane">
+    <h3>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/neon.ts</code></p>
+    <p><strong>Exports:</strong> <code>createFetchNeonControlPlane</code></p>
+  </article><article class="item" data-search="src/features/neon/composition/createInfraAdapter.ts src/constants/infra.ts src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts src/types/neon.ts createInfraAdapter">
+    <h3>src/features/neon/composition/createInfraAdapter.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/constants/infra.ts</code>, <code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts</code>, <code>src/types/neon.ts</code></p>
+    <p><strong>Exports:</strong> <code>createInfraAdapter</code></p>
+  </article><article class="item" data-search="src/index.ts createFetchNeonControlPlane createInfraAdapter infraAdapterDescriptor NeonAdapterOptions NeonControlPlane NeonControlPlaneRequest">
+    <h3>src/index.ts</h3>
+    <p class="muted">Configured entrypoint</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>createFetchNeonControlPlane</code>, <code>createInfraAdapter</code>, <code>infraAdapterDescriptor</code>, <code>NeonAdapterOptions</code>, <code>NeonControlPlane</code>, <code>NeonControlPlaneRequest</code></p>
+  </article><article class="item" data-search="src/infraAdapter.test.ts src/index.ts">
+    <h3>src/infraAdapter.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/types/neon.ts NeonAdapterOptions NeonControlPlane NeonControlPlaneRequest NeonProject">
+    <h3>src/types/neon.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>NeonAdapterOptions</code>, <code>NeonControlPlane</code>, <code>NeonControlPlaneRequest</code>, <code>NeonProject</code></p>
+  </article>
+    </section>
+    <section class="panel">
+      <h2>Public API</h2>
+      
             <section>
-              <h3>src/index.ts</h3>
-              <article
-                class="item"
-                id="symbol-default"
-                data-search="default  unknown src/index.ts "
-              >
-                <h4>default</h4>
-
-                <p class="muted">unknown • <code>src/index.ts:1:1</code></p>
-
-                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
-              </article>
+              <h3>src/constants/infra.ts</h3>
+              <article class="item" id="symbol-infraadapterdescriptor" data-search="infraAdapterDescriptor  value src/constants/infra.ts ">
+    <h4>infraAdapterDescriptor</h4>
+    
+    <p class="muted">value • <code>src/constants/infra.ts:4:14</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article>
             </section>
-          </section>
-          <section class="panel">
-            <h2>Component registry</h2>
-            <p class="empty">No components were detected.</p>
-          </section>
-          <section class="panel">
-            <h2>Diagrams</h2>
-            <article
-              class="item"
-              data-search="Architecture overview diagrams/architecture-overview.mmd"
-            >
-              <h3>Architecture overview</h3>
-              <p class="muted"><code>diagrams/architecture-overview.mmd</code></p>
-              <div class="mermaid">
-                graph TD package__ankhorage_infra_neon[&quot;Ankhorage Neon Infrastructure&quot;]
-                entrypoint_src_index_ts[&quot;src/index.ts&quot;] package__ankhorage_infra_neon
-                --&gt; entrypoint_src_index_ts
-                module_src_index_test_ts[&quot;src/index.test.ts&quot;]
-                package__ankhorage_infra_neon -.-&gt; module_src_index_test_ts
-                module_src_index_ts[&quot;src/index.ts&quot;]
-              </div>
-              <details>
-                <summary>View Mermaid source</summary>
-                <pre>
-graph TD
+            <section>
+              <h3>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts</h3>
+              <article class="item" id="symbol-createfetchneoncontrolplane" data-search="createFetchNeonControlPlane  function src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts  NeonControlPlane (fetcher?: FetchLike) =&gt; NeonControlPlane">
+    <h4>createFetchNeonControlPlane</h4>
+    
+    <p class="muted">function • <code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:13:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">NeonControlPlane</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(fetcher?: FetchLike) =&gt; NeonControlPlane</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>fetcher</code></td>
+                        <td><code>FetchLike</code></td>
+                        <td>no</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>NeonControlPlane</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
+              <h3>src/features/neon/composition/createInfraAdapter.ts</h3>
+              <article class="item" id="symbol-createinfraadapter" data-search="createInfraAdapter  function src/features/neon/composition/createInfraAdapter.ts  NeonAdapterOptions (options?: NeonAdapterOptions) =&gt; InfraServiceAdapter">
+    <h4>createInfraAdapter</h4>
+    
+    <p class="muted">function • <code>src/features/neon/composition/createInfraAdapter.ts:21:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">NeonAdapterOptions</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(options?: NeonAdapterOptions) =&gt; InfraServiceAdapter</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>options</code></td>
+                        <td><code>NeonAdapterOptions</code></td>
+                        <td>no</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>InfraServiceAdapter</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
+              <h3>src/types/neon.ts</h3>
+              <article class="item" id="symbol-neonadapteroptions" data-search="NeonAdapterOptions  type src/types/neon.ts  NeonControlPlane">
+    <h4>NeonAdapterOptions</h4>
+    
+    <p class="muted">type • <code>src/types/neon.ts:72:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">NeonControlPlane</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>controlPlane</code></td>
+            <td>property</td>
+            <td><code>NeonControlPlane | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-neoncontrolplane" data-search="NeonControlPlane  type src/types/neon.ts  NeonControlPlaneRequest">
+    <h4>NeonControlPlane</h4>
+    
+    <p class="muted">type • <code>src/types/neon.ts:19:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">NeonControlPlaneRequest</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>createBranchAsync</code></td>
+            <td>method</td>
+            <td><code>(request: NeonControlPlaneRequest &amp; { readonly projectId: string; readonly name: string; }) =&gt; Promise&lt;InfraResult&lt;NeonBranch&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>createDatabaseAsync</code></td>
+            <td>method</td>
+            <td><code>(request: NeonControlPlaneRequest &amp; { readonly projectId: string; readonly branchId: string; readonly name: string; }) =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>createProjectAsync</code></td>
+            <td>method</td>
+            <td><code>(request: NeonControlPlaneRequest &amp; { readonly name: string; readonly regionId: string; }) =&gt; Promise&lt;InfraResult&lt;NeonProject&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>createRoleAsync</code></td>
+            <td>method</td>
+            <td><code>(request: NeonControlPlaneRequest &amp; { readonly projectId: string; readonly branchId: string; readonly name: string; }) =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>deleteBranchAsync</code></td>
+            <td>method</td>
+            <td><code>(request: NeonControlPlaneRequest &amp; { readonly projectId: string; readonly branchId: string; }) =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>deleteDatabaseAsync</code></td>
+            <td>method</td>
+            <td><code>(request: NeonControlPlaneRequest &amp; { readonly projectId: string; readonly branchId: string; readonly name: string; }) =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>deleteProjectAsync</code></td>
+            <td>method</td>
+            <td><code>(request: NeonControlPlaneRequest &amp; { readonly projectId: string; }) =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>deleteRoleAsync</code></td>
+            <td>method</td>
+            <td><code>(request: NeonControlPlaneRequest &amp; { readonly projectId: string; readonly branchId: string; readonly name: string; }) =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>listBranchesAsync</code></td>
+            <td>method</td>
+            <td><code>(request: NeonControlPlaneRequest &amp; { readonly projectId: string; }) =&gt; Promise&lt;InfraResult&lt;readonly NeonBranch[]&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>listDatabaseNamesAsync</code></td>
+            <td>method</td>
+            <td><code>(request: NeonControlPlaneRequest &amp; { readonly projectId: string; readonly branchId: string; }) =&gt; Promise&lt;InfraResult&lt;readonly string[]&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>listProjectsAsync</code></td>
+            <td>method</td>
+            <td><code>(request: NeonControlPlaneRequest) =&gt; Promise&lt;InfraResult&lt;readonly NeonProject[]&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>listRoleNamesAsync</code></td>
+            <td>method</td>
+            <td><code>(request: NeonControlPlaneRequest &amp; { readonly projectId: string; readonly branchId: string; }) =&gt; Promise&lt;InfraResult&lt;readonly string[]&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-neoncontrolplanerequest" data-search="NeonControlPlaneRequest  type src/types/neon.ts ">
+    <h4>NeonControlPlaneRequest</h4>
+    
+    <p class="muted">type • <code>src/types/neon.ts:14:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>signal</code></td>
+            <td>property</td>
+            <td><code>AbortSignal | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>token</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article>
+            </section>
+    </section>
+    <section class="panel">
+      <h2>Component registry</h2>
+      <p class="empty">No components were detected.</p>
+    </section>
+    <section class="panel">
+      <h2>Diagrams</h2>
+      <article class="item" data-search="Architecture overview diagrams/architecture-overview.mmd">
+    <h3>Architecture overview</h3>
+    <p class="muted"><code>diagrams/architecture-overview.mmd</code></p>
+    <div class="mermaid">graph TD
   package__ankhorage_infra_neon[&quot;Ankhorage Neon Infrastructure&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_infra_neon --&gt; entrypoint_src_index_ts
-  module_src_index_test_ts[&quot;src/index.test.ts&quot;]
-  package__ankhorage_infra_neon -.-&gt; module_src_index_test_ts
+  module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
+  package__ankhorage_infra_neon -.-&gt; module_src_constants_infra_ts
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts[&quot;src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts&quot;]
+  package__ankhorage_infra_neon -.-&gt; module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts --&gt; module_src_types_neon_ts
+  module_src_features_neon_composition_createInfraAdapter_ts[&quot;src/features/neon/composition/createInfraAdapter.ts&quot;]
+  package__ankhorage_infra_neon -.-&gt; module_src_features_neon_composition_createInfraAdapter_ts
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; module_src_constants_infra_ts
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; module_src_types_neon_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
-</pre>
-              </details>
-            </article>
-            <article
-              class="item"
-              data-search="Module relationships diagrams/module-relationships.mmd"
-            >
-              <h3>Module relationships</h3>
-              <p class="muted"><code>diagrams/module-relationships.mmd</code></p>
-              <div class="mermaid">
-                graph LR module_src_index_test_ts[&quot;src/index.test.ts&quot;]
-                module_src_index_ts[&quot;src/index.ts&quot;] module_src_index_test_ts -.-&gt;
-                module_src_index_ts
-              </div>
-              <details>
-                <summary>View Mermaid source</summary>
-                <pre>
-graph LR
-  module_src_index_test_ts[&quot;src/index.test.ts&quot;]
+  module_src_infraAdapter_test_ts[&quot;src/infraAdapter.test.ts&quot;]
+  package__ankhorage_infra_neon -.-&gt; module_src_infraAdapter_test_ts
+  module_src_infraAdapter_test_ts --&gt; module_src_index_ts
+  module_src_types_neon_ts[&quot;src/types/neon.ts&quot;]
+  package__ankhorage_infra_neon -.-&gt; module_src_types_neon_ts
+</div>
+    <details>
+      <summary>View Mermaid source</summary>
+      <pre>graph TD
+  package__ankhorage_infra_neon[&quot;Ankhorage Neon Infrastructure&quot;]
+  entrypoint_src_index_ts[&quot;src/index.ts&quot;]
+  package__ankhorage_infra_neon --&gt; entrypoint_src_index_ts
+  module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
+  package__ankhorage_infra_neon -.-&gt; module_src_constants_infra_ts
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts[&quot;src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts&quot;]
+  package__ankhorage_infra_neon -.-&gt; module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts --&gt; module_src_types_neon_ts
+  module_src_features_neon_composition_createInfraAdapter_ts[&quot;src/features/neon/composition/createInfraAdapter.ts&quot;]
+  package__ankhorage_infra_neon -.-&gt; module_src_features_neon_composition_createInfraAdapter_ts
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; module_src_constants_infra_ts
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; module_src_types_neon_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
-  module_src_index_test_ts -.-&gt; module_src_index_ts
+  module_src_infraAdapter_test_ts[&quot;src/infraAdapter.test.ts&quot;]
+  package__ankhorage_infra_neon -.-&gt; module_src_infraAdapter_test_ts
+  module_src_infraAdapter_test_ts --&gt; module_src_index_ts
+  module_src_types_neon_ts[&quot;src/types/neon.ts&quot;]
+  package__ankhorage_infra_neon -.-&gt; module_src_types_neon_ts
 </pre>
-              </details>
-            </article>
-            <article class="item" data-search="Export graph diagrams/export-graph.mmd">
-              <h3>Export graph</h3>
-              <p class="muted"><code>diagrams/export-graph.mmd</code></p>
-              <div class="mermaid">
-                graph LR module_src_index_test_ts[&quot;src/index.test.ts&quot;]
-                module_src_index_ts[&quot;src/index.ts&quot;] export_default[&quot;default&quot;]
-                module_src_index_ts --&gt; export_default
-              </div>
-              <details>
-                <summary>View Mermaid source</summary>
-                <pre>
-graph LR
-  module_src_index_test_ts[&quot;src/index.test.ts&quot;]
+    </details>
+  </article><article class="item" data-search="Module relationships diagrams/module-relationships.mmd">
+    <h3>Module relationships</h3>
+    <p class="muted"><code>diagrams/module-relationships.mmd</code></p>
+    <div class="mermaid">graph LR
+  module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts[&quot;src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts&quot;]
+  module_src_features_neon_composition_createInfraAdapter_ts[&quot;src/features/neon/composition/createInfraAdapter.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
-  export_default[&quot;default&quot;]
-  module_src_index_ts --&gt; export_default
+  module_src_infraAdapter_test_ts[&quot;src/infraAdapter.test.ts&quot;]
+  module_src_types_neon_ts[&quot;src/types/neon.ts&quot;]
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts --&gt; module_src_types_neon_ts
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; module_src_constants_infra_ts
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; module_src_types_neon_ts
+  module_src_infraAdapter_test_ts --&gt; module_src_index_ts
+</div>
+    <details>
+      <summary>View Mermaid source</summary>
+      <pre>graph LR
+  module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts[&quot;src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts&quot;]
+  module_src_features_neon_composition_createInfraAdapter_ts[&quot;src/features/neon/composition/createInfraAdapter.ts&quot;]
+  module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_infraAdapter_test_ts[&quot;src/infraAdapter.test.ts&quot;]
+  module_src_types_neon_ts[&quot;src/types/neon.ts&quot;]
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts --&gt; module_src_types_neon_ts
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; module_src_constants_infra_ts
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; module_src_types_neon_ts
+  module_src_infraAdapter_test_ts --&gt; module_src_index_ts
 </pre>
-              </details>
-            </article>
-          </section>
+    </details>
+  </article><article class="item" data-search="Export graph diagrams/export-graph.mmd">
+    <h3>Export graph</h3>
+    <p class="muted"><code>diagrams/export-graph.mmd</code></p>
+    <div class="mermaid">graph LR
+  module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts[&quot;src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts&quot;]
+  module_src_features_neon_composition_createInfraAdapter_ts[&quot;src/features/neon/composition/createInfraAdapter.ts&quot;]
+  module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_infraAdapter_test_ts[&quot;src/infraAdapter.test.ts&quot;]
+  module_src_types_neon_ts[&quot;src/types/neon.ts&quot;]
+  export_createFetchNeonControlPlane[&quot;createFetchNeonControlPlane&quot;]
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts --&gt; export_createFetchNeonControlPlane
+  export_createFetchNeonControlPlane -.-&gt; export_NeonControlPlane
+  export_createInfraAdapter[&quot;createInfraAdapter&quot;]
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; export_createInfraAdapter
+  export_createInfraAdapter -.-&gt; export_NeonAdapterOptions
+  export_infraAdapterDescriptor[&quot;infraAdapterDescriptor&quot;]
+  module_src_constants_infra_ts --&gt; export_infraAdapterDescriptor
+  export_NeonAdapterOptions[&quot;NeonAdapterOptions&quot;]
+  module_src_types_neon_ts --&gt; export_NeonAdapterOptions
+  export_NeonAdapterOptions -.-&gt; export_NeonControlPlane
+  export_NeonControlPlane[&quot;NeonControlPlane&quot;]
+  module_src_types_neon_ts --&gt; export_NeonControlPlane
+  export_NeonControlPlane -.-&gt; export_NeonControlPlaneRequest
+  export_NeonControlPlaneRequest[&quot;NeonControlPlaneRequest&quot;]
+  module_src_types_neon_ts --&gt; export_NeonControlPlaneRequest
+</div>
+    <details>
+      <summary>View Mermaid source</summary>
+      <pre>graph LR
+  module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts[&quot;src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts&quot;]
+  module_src_features_neon_composition_createInfraAdapter_ts[&quot;src/features/neon/composition/createInfraAdapter.ts&quot;]
+  module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_infraAdapter_test_ts[&quot;src/infraAdapter.test.ts&quot;]
+  module_src_types_neon_ts[&quot;src/types/neon.ts&quot;]
+  export_createFetchNeonControlPlane[&quot;createFetchNeonControlPlane&quot;]
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts --&gt; export_createFetchNeonControlPlane
+  export_createFetchNeonControlPlane -.-&gt; export_NeonControlPlane
+  export_createInfraAdapter[&quot;createInfraAdapter&quot;]
+  module_src_features_neon_composition_createInfraAdapter_ts --&gt; export_createInfraAdapter
+  export_createInfraAdapter -.-&gt; export_NeonAdapterOptions
+  export_infraAdapterDescriptor[&quot;infraAdapterDescriptor&quot;]
+  module_src_constants_infra_ts --&gt; export_infraAdapterDescriptor
+  export_NeonAdapterOptions[&quot;NeonAdapterOptions&quot;]
+  module_src_types_neon_ts --&gt; export_NeonAdapterOptions
+  export_NeonAdapterOptions -.-&gt; export_NeonControlPlane
+  export_NeonControlPlane[&quot;NeonControlPlane&quot;]
+  module_src_types_neon_ts --&gt; export_NeonControlPlane
+  export_NeonControlPlane -.-&gt; export_NeonControlPlaneRequest
+  export_NeonControlPlaneRequest[&quot;NeonControlPlaneRequest&quot;]
+  module_src_types_neon_ts --&gt; export_NeonControlPlaneRequest
+</pre>
+    </details>
+  </article><article class="item" data-search="createInfraAdapter sequence diagrams/sequences/create-infra-adapter.mmd">
+    <h3>createInfraAdapter sequence</h3>
+    <p class="muted"><code>diagrams/sequences/create-infra-adapter.mmd</code></p>
+    <div class="mermaid">sequenceDiagram
+  participant participant_createFetchNeonControlPlane as createFetchNeonControlPlane
+  participant participant_createInfraAdapter as createInfraAdapter
+  participant_createInfraAdapter-&gt;&gt;participant_createFetchNeonControlPlane: createFetchNeonControlPlane()
+  participant_createFetchNeonControlPlane--&gt;&gt;participant_createInfraAdapter: return
+</div>
+    <details>
+      <summary>View Mermaid source</summary>
+      <pre>sequenceDiagram
+  participant participant_createFetchNeonControlPlane as createFetchNeonControlPlane
+  participant participant_createInfraAdapter as createInfraAdapter
+  participant_createInfraAdapter-&gt;&gt;participant_createFetchNeonControlPlane: createFetchNeonControlPlane()
+  participant_createFetchNeonControlPlane--&gt;&gt;participant_createInfraAdapter: return
+</pre>
+    </details>
+  </article>
+    </section>
           <section class="panel" data-search="donation sponsor support">
             <h2>Donation</h2>
             <p>If this project is useful to you, you can support its continued development.</p>
             <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
           </section>
         </section>
+        <section id="view-src-features-neon-adapters-outbound-createfetchneoncontrolplane-ts" class="view" data-view="src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts" hidden>
+    <section class="panel">
+      <h2>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts</h2>
+      <article class="item" data-search="createFetchNeonControlPlane src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>createFetchNeonControlPlane</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:13:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="listProjectsAsync src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>listProjectsAsync</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:40:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="createProjectAsync src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>createProjectAsync</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:60:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="listBranchesAsync src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>listBranchesAsync</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:85:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="createBranchAsync src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>createBranchAsync</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:108:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="listNamesAsync src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>listNamesAsync</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:129:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="createNamedAsync src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>createNamedAsync</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:154:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="deleteNamedAsync src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>deleteNamedAsync</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:176:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="emptyAsync src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>emptyAsync</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:194:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="requestAsync src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>requestAsync</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:206:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="parseJsonAsync src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>parseJsonAsync</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:230:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="isRecord src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>isRecord</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:238:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="isProject src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>isProject</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:242:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="isBranch src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>isBranch</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:255:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="isNamed src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>isNamed</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:261:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="unavailable src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>unavailable</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:265:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="invalidResponse src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts ">
+    <h3>invalidResponse</h3>
+    <p class="muted"><code>src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts:278:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-neon-composition-createinfraadapter-ts" class="view" data-view="src/features/neon/composition/createInfraAdapter.ts" hidden>
+    <section class="panel">
+      <h2>src/features/neon/composition/createInfraAdapter.ts</h2>
+      <article class="item" data-search="createInfraAdapter src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>createInfraAdapter</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:21:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="validateNeonAsync src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>validateNeonAsync</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:35:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="planNeon src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>planNeon</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:43:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="reconcileNeonAsync src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>reconcileNeonAsync</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:60:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="statusNeonAsync src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>statusNeonAsync</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:100:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="destroyNeonAsync src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>destroyNeonAsync</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:126:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="resolveRequestAsync src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>resolveRequestAsync</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:166:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="neon src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>neon</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:180:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="ensureProjectAsync src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>ensureProjectAsync</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:191:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="ensureBranchAsync src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>ensureBranchAsync</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:208:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="ensureBranchResourcesAsync src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>ensureBranchResourcesAsync</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:226:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="resourceNames src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>resourceNames</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:258:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="identity src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>identity</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:281:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="wasOwned src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>wasOwned</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:290:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="failure src/features/neon/composition/createInfraAdapter.ts ">
+    <h3>failure</h3>
+    <p class="muted"><code>src/features/neon/composition/createInfraAdapter.ts:302:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section>
       </main>
     </div>
     <script>

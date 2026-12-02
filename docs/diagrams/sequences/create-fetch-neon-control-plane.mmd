@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createFetchNeonAuth as createFetchNeonAuth
+  participant participant_createFetchNeonControlPlane as createFetchNeonControlPlane
+  participant_createFetchNeonControlPlane->>participant_createFetchNeonAuth: createFetchNeonAuth()
+  participant_createFetchNeonAuth-->>participant_createFetchNeonControlPlane: return

@@ -11,6 +11,12 @@ interface NeonBranch {
   readonly name: string;
 }
 
+/** Public Neon Auth endpoints of one branch; never contains credentials. */
+export interface NeonAuth {
+  readonly baseUrl: string;
+  readonly jwksUrl: string;
+}
+
 export interface NeonControlPlaneRequest {
   readonly token: string;
   readonly signal?: AbortSignal;
@@ -58,6 +64,18 @@ export interface NeonControlPlane {
       readonly projectId: string;
       readonly branchId: string;
       readonly name: string;
+    },
+  ): Promise<InfraResult<null>>;
+  /** Read the branch's Neon Auth endpoints; `null` when Neon Auth is not provisioned. */
+  getAuthAsync(
+    request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string },
+  ): Promise<InfraResult<NeonAuth | null>>;
+  /** Enable Managed Better Auth on one branch database. */
+  enableAuthAsync(
+    request: NeonControlPlaneRequest & {
+      readonly projectId: string;
+      readonly branchId: string;
+      readonly databaseName: string;
     },
   ): Promise<InfraResult<null>>;
   deleteRoleAsync(

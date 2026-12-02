@@ -4,6 +4,7 @@ export { createFetchNeonControlPlane } from './features/neon/adapters/outbound/c
 export { createInfraAdapter } from './features/neon/composition/createInfraAdapter.js';
 export type {
   NeonAdapterOptions,
+  NeonAuth,
   NeonControlPlane,
   NeonControlPlaneRequest,
 } from './types/neon.js';

@@ -1,8 +1,15 @@
 import type { InfraResult } from '@ankhorage/contracts/infra';
 
 import type { NeonControlPlane, NeonControlPlaneRequest } from '../../../../types/neon.js';
+import { createFetchNeonAuth } from './createFetchNeonAuth.js';
+import {
+  type FetchLike,
+  invalidResponse,
+  isRecord,
+  parseJsonAsync,
+  requestAsync,
+} from './neonHttp.js';
 
-type FetchLike = (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
 interface NeonEntity {
   readonly id?: unknown;
   readonly name?: unknown;
@@ -12,6 +19,7 @@ interface NeonEntity {
 /** Create the documented Neon API adapter without exposing response bodies or credentials. */
 export function createFetchNeonControlPlane(fetcher: FetchLike = fetch): NeonControlPlane {
   return {
+    ...createFetchNeonAuth(fetcher),
     listProjectsAsync: (request) => listProjectsAsync(fetcher, request),
     createProjectAsync: (request) =>
       createProjectAsync(fetcher, request, request.name, request.regionId),
@@ -202,42 +210,6 @@ async function emptyAsync(
   return response.ok ? { ok: true, value: null, diagnostics: [] } : response;
 }
 
-/** Send one authenticated control-plane request while keeping token and body out of diagnostics. */
-async function requestAsync(
-  fetcher: FetchLike,
-  request: NeonControlPlaneRequest,
-  path: string,
-  method: 'GET' | 'POST' | 'DELETE',
-  body?: unknown,
-): Promise<InfraResult<Response>> {
-  try {
-    const response = await fetcher(`https://console.neon.tech/api/v2${path}`, {
-      method,
-      headers: {
-        authorization: `Bearer ${request.token}`,
-        ...(body === undefined ? {} : { 'content-type': 'application/json' }),
-      },
-      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-      ...(request.signal === undefined ? {} : { signal: request.signal }),
-    });
-    return response.ok ? { ok: true, value: response, diagnostics: [] } : unavailable();
-  } catch {
-    return unavailable();
-  }
-}
-
-/** Parse untrusted JSON without surfacing provider payloads. */
-async function parseJsonAsync(response: Response): Promise<InfraResult<unknown>> {
-  try {
-    return { ok: true, value: await response.json(), diagnostics: [] };
-  } catch {
-    return invalidResponse();
-  }
-}
-/** Check a plain JSON object. */
-function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null;
-}
 /** Narrow provider project response fields. */
 function isProject(value: unknown): value is NeonEntity & {
   readonly id: string;
@@ -260,30 +232,4 @@ function isBranch(
 /** Narrow provider database and role response fields. */
 function isNamed(value: unknown): value is { readonly name: string } {
   return isRecord(value) && typeof value.name === 'string';
-}
-/** Return a stable sanitized availability failure. */
-function unavailable(): InfraResult<never> {
-  return {
-    ok: false,
-    diagnostics: [
-      {
-        severity: 'error',
-        code: 'neon-control-plane-unavailable',
-        message: 'The Neon control plane request failed.',
-      },
-    ],
-  };
-}
-/** Return a stable sanitized schema failure. */
-function invalidResponse(): InfraResult<never> {
-  return {
-    ok: false,
-    diagnostics: [
-      {
-        severity: 'error',
-        code: 'neon-control-plane-response-invalid',
-        message: 'The Neon control plane returned an invalid response.',
-      },
-    ],
-  };
 }

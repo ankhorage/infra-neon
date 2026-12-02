@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.1.0",
+      "value": "v0.2.0",
       "color": "cb3837"
     },
     {
@@ -87,19 +87,28 @@
     }
   ],
   "config": null,
-  "entrypoints": ["src/index.ts"],
+  "entrypoints": [
+    "src/index.ts"
+  ],
   "modules": [
     {
       "path": "src/constants/infra.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["infraAdapterDescriptor"]
+      "exports": [
+        "infraAdapterDescriptor"
+      ]
     },
     {
       "path": "src/features/neon/adapters/outbound/createFetchNeonAuth.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/features/neon/adapters/outbound/neonHttp.ts", "src/types/neon.ts"],
-      "exports": ["createFetchNeonAuth"]
+      "dependencies": [
+        "src/features/neon/adapters/outbound/neonHttp.ts",
+        "src/types/neon.ts"
+      ],
+      "exports": [
+        "createFetchNeonAuth"
+      ]
     },
     {
       "path": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
@@ -109,12 +118,16 @@
         "src/features/neon/adapters/outbound/neonHttp.ts",
         "src/types/neon.ts"
       ],
-      "exports": ["createFetchNeonControlPlane"]
+      "exports": [
+        "createFetchNeonControlPlane"
+      ]
     },
     {
       "path": "src/features/neon/adapters/outbound/neonHttp.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/neon.ts"],
+      "dependencies": [
+        "src/types/neon.ts"
+      ],
       "exports": [
         "FetchLike",
         "invalidResponse",
@@ -134,19 +147,32 @@
         "src/features/neon/composition/neonSelection.ts",
         "src/types/neon.ts"
       ],
-      "exports": ["createInfraAdapter"]
+      "exports": [
+        "createInfraAdapter"
+      ]
     },
     {
       "path": "src/features/neon/composition/ensureNeonAuth.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/neon.ts"],
-      "exports": ["ensureNeonAuthAsync"]
+      "dependencies": [
+        "src/types/neon.ts"
+      ],
+      "exports": [
+        "ensureNeonAuthAsync"
+      ]
     },
     {
       "path": "src/features/neon/composition/neonSelection.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["authSelected", "failure", "identity", "neon", "resourceNames", "wasOwned"]
+      "exports": [
+        "authSelected",
+        "failure",
+        "identity",
+        "neon",
+        "resourceNames",
+        "wasOwned"
+      ]
     },
     {
       "path": "src/index.ts",
@@ -165,13 +191,17 @@
     {
       "path": "src/infraAdapter.test.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/index.ts"],
+      "dependencies": [
+        "src/index.ts"
+      ],
       "exports": []
     },
     {
       "path": "src/neonAuth.test.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/index.ts"],
+      "dependencies": [
+        "src/index.ts"
+      ],
       "exports": []
     },
     {
@@ -202,8 +232,12 @@
         "line": 20,
         "column": 1
       },
-      "exportPaths": ["src/index.ts"],
-      "relatedSymbols": ["NeonControlPlane"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NeonControlPlane"
+      ],
       "signatures": [
         {
           "label": "(fetcher?: FetchLike) => NeonControlPlane",
@@ -236,8 +270,12 @@
         "line": 24,
         "column": 1
       },
-      "exportPaths": ["src/index.ts"],
-      "relatedSymbols": ["NeonAdapterOptions"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NeonAdapterOptions"
+      ],
       "signatures": [
         {
           "label": "(options?: NeonAdapterOptions) => InfraServiceAdapter",
@@ -270,7 +308,9 @@
         "line": 4,
         "column": 14
       },
-      "exportPaths": ["src/index.ts"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
@@ -290,8 +330,12 @@
         "line": 90,
         "column": 1
       },
-      "exportPaths": ["src/index.ts"],
-      "relatedSymbols": ["NeonControlPlane"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NeonControlPlane"
+      ],
       "signatures": [],
       "members": [
         {
@@ -318,7 +362,9 @@
         "line": 15,
         "column": 1
       },
-      "exportPaths": ["src/index.ts"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -353,8 +399,13 @@
         "line": 25,
         "column": 1
       },
-      "exportPaths": ["src/index.ts"],
-      "relatedSymbols": ["NeonAuth", "NeonControlPlaneRequest"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NeonAuth",
+        "NeonControlPlaneRequest"
+      ],
       "signatures": [],
       "members": [
         {
@@ -472,7 +523,9 @@
         "line": 20,
         "column": 1
       },
-      "exportPaths": ["src/index.ts"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [

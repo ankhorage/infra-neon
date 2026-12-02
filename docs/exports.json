@@ -13,8 +13,12 @@
       "line": 20,
       "column": 1
     },
-    "exportPaths": ["src/index.ts"],
-    "relatedSymbols": ["NeonControlPlane"],
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NeonControlPlane"
+    ],
     "signatures": [
       {
         "label": "(fetcher?: FetchLike) => NeonControlPlane",
@@ -47,8 +51,12 @@
       "line": 24,
       "column": 1
     },
-    "exportPaths": ["src/index.ts"],
-    "relatedSymbols": ["NeonAdapterOptions"],
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NeonAdapterOptions"
+    ],
     "signatures": [
       {
         "label": "(options?: NeonAdapterOptions) => InfraServiceAdapter",
@@ -81,7 +89,9 @@
       "line": 4,
       "column": 14
     },
-    "exportPaths": ["src/index.ts"],
+    "exportPaths": [
+      "src/index.ts"
+    ],
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
@@ -101,8 +111,12 @@
       "line": 90,
       "column": 1
     },
-    "exportPaths": ["src/index.ts"],
-    "relatedSymbols": ["NeonControlPlane"],
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NeonControlPlane"
+    ],
     "signatures": [],
     "members": [
       {
@@ -129,7 +143,9 @@
       "line": 15,
       "column": 1
     },
-    "exportPaths": ["src/index.ts"],
+    "exportPaths": [
+      "src/index.ts"
+    ],
     "relatedSymbols": [],
     "signatures": [],
     "members": [
@@ -164,8 +180,13 @@
       "line": 25,
       "column": 1
     },
-    "exportPaths": ["src/index.ts"],
-    "relatedSymbols": ["NeonAuth", "NeonControlPlaneRequest"],
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NeonAuth",
+      "NeonControlPlaneRequest"
+    ],
     "signatures": [],
     "members": [
       {
@@ -283,7 +304,9 @@
       "line": 20,
       "column": 1
     },
-    "exportPaths": ["src/index.ts"],
+    "exportPaths": [
+      "src/index.ts"
+    ],
     "relatedSymbols": [],
     "signatures": [],
     "members": [

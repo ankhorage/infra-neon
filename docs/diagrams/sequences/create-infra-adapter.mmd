@@ -1,5 +1,8 @@
 sequenceDiagram
+  participant participant_createFetchNeonAuth as createFetchNeonAuth
   participant participant_createFetchNeonControlPlane as createFetchNeonControlPlane
   participant participant_createInfraAdapter as createInfraAdapter
   participant_createInfraAdapter->>participant_createFetchNeonControlPlane: createFetchNeonControlPlane()
+  participant_createFetchNeonControlPlane->>participant_createFetchNeonAuth: createFetchNeonAuth()
+  participant_createFetchNeonAuth-->>participant_createFetchNeonControlPlane: return
   participant_createFetchNeonControlPlane-->>participant_createInfraAdapter: return

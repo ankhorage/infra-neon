@@ -1,6 +1,7 @@
 import type {
   InfraDestroyRequest,
   InfraExecutionContext,
+  InfraOutput,
   InfraPlanAction,
   InfraReconcileResult,
   InfraResourceStatus,
@@ -16,6 +17,8 @@ import type {
   NeonProject,
 } from '../../../types/neon.js';
 import { createFetchNeonControlPlane } from '../adapters/outbound/createFetchNeonControlPlane.js';
+import { ensureNeonAuthAsync } from './ensureNeonAuth.js';
+import { authSelected, failure, identity, neon, resourceNames, wasOwned } from './neonSelection.js';
 
 /** Create the canonical Neon service adapter using the published Infra lifecycle boundary. */
 export function createInfraAdapter(options: NeonAdapterOptions = {}): InfraServiceAdapter {
@@ -78,6 +81,14 @@ async function reconcileNeonAsync(
           branch.value,
         );
   if (!ensured.ok) return ensured;
+  const outputs = await ensureAuthOutputsAsync(
+    controlPlane,
+    request.value,
+    context,
+    project.value.id,
+    branch.value,
+  );
+  if (!outputs.ok) return outputs;
   const names = resourceNames(context);
   return names.ok
     ? {
@@ -89,7 +100,7 @@ async function reconcileNeonAsync(
             retention: 'retain',
             dependsOn: [],
           })),
-          outputs: [],
+          outputs: outputs.value,
         },
         diagnostics: [],
       }
@@ -107,16 +118,20 @@ async function statusNeonAsync(
   if (!projects.ok) return projects;
   const names = resourceNames(context);
   if (!names.ok) return names;
-  const exists = projects.value.some(
+  const found = projects.value.find(
     (project) =>
       project.name === neon(context).project.name &&
       project.regionId === neon(context).project.regionId,
   );
+  const auth = names.value.includes('auth')
+    ? await authStateAsync(controlPlane, request.value, context, found?.id)
+    : { ok: true as const, value: 'absent' as const, diagnostics: [] };
+  if (!auth.ok) return auth;
   return {
     ok: true,
     value: names.value.map((resourceId) => ({
       owner: identity(context, resourceId),
-      state: exists ? 'ready' : 'absent',
+      state: resourceId === 'auth' ? auth.value : found === undefined ? 'absent' : 'ready',
     })),
     diagnostics: [],
   };
@@ -175,17 +190,6 @@ async function resolveRequestAsync(
         diagnostics: [],
       }
     : failure('neon-credentials-unavailable', 'Neon control-plane credentials are unavailable.');
-}
-/** Read the validated Neon selection from the canonical database capability. */
-function neon(
-  context: InfraExecutionContext,
-): Extract<
-  NonNullable<InfraExecutionContext['desired']['database']>,
-  { readonly provider: 'neon' }
-> {
-  if (context.desired.database?.provider !== 'neon')
-    throw new Error('Neon adapter requires the Neon database selection.');
-  return context.desired.database;
 }
 /** Ensure a matching project exists once. */
 async function ensureProjectAsync(
@@ -254,51 +258,41 @@ async function ensureBranchResourcesAsync(
     ? { ok: true, value: null, diagnostics: [] }
     : controlPlane.createRoleAsync({ ...request, projectId, branchId, name: selection.role.name });
 }
-/** Return desired logical resources in dependency order. */
-function resourceNames(context: InfraExecutionContext): InfraResult<readonly string[]> {
-  const selection = neon(context);
-  if (
-    selection.branch === undefined &&
-    (selection.database !== undefined || selection.role !== undefined)
-  ) {
-    return failure(
-      'neon-branch-required',
-      'Neon database and role resources require an explicitly managed branch.',
-    );
-  }
-  return {
-    ok: true,
-    value: [
-      'project',
-      ...(selection.branch === undefined ? [] : ['branch']),
-      ...(selection.database === undefined ? [] : ['database']),
-      ...(selection.role === undefined ? [] : ['role']),
-    ],
-    diagnostics: [],
-  };
-}
-/** Build one stable resource identity. */
-function identity(context: InfraExecutionContext, resourceId: string) {
-  return {
-    projectId: context.projectId,
-    environment: context.environment,
-    adapter: 'neon' as const,
-    resourceId,
-  };
-}
-/** Check ledger ownership before treating a plan action as a no-op. */
-function wasOwned(context: InfraExecutionContext, resourceId: string): boolean {
-  return (
-    context.previous?.resources.some(
-      (resource) =>
-        resource.identity.projectId === context.projectId &&
-        resource.identity.environment === context.environment &&
-        resource.identity.adapter === 'neon' &&
-        resource.identity.resourceId === resourceId,
-    ) === true
+/** Provision Neon Auth when selected and return its public endpoint outputs. */
+async function ensureAuthOutputsAsync(
+  controlPlane: NeonControlPlane,
+  request: NeonControlPlaneRequest,
+  context: InfraExecutionContext,
+  projectId: string,
+  branchId: string | undefined,
+): Promise<InfraResult<readonly InfraOutput[]>> {
+  const databaseName = neon(context).database?.name;
+  if (!authSelected(context) || branchId === undefined || databaseName === undefined)
+    return { ok: true, value: [], diagnostics: [] };
+  return ensureNeonAuthAsync(
+    controlPlane,
+    request,
+    { projectId, branchId, databaseName },
+    identity(context, 'auth'),
   );
 }
-/** Construct a sanitized failed Infra result. */
-function failure(code: string, message: string): InfraResult<never> {
-  return { ok: false, diagnostics: [{ severity: 'error', code, message }] };
+
+/** Report whether Neon Auth is provisioned on the configured branch. */
+async function authStateAsync(
+  controlPlane: NeonControlPlane,
+  request: NeonControlPlaneRequest,
+  context: InfraExecutionContext,
+  projectId: string | undefined,
+): Promise<InfraResult<'ready' | 'absent'>> {
+  const branchName = neon(context).branch?.name;
+  if (projectId === undefined || branchName === undefined)
+    return { ok: true, value: 'absent', diagnostics: [] };
+  const branches = await controlPlane.listBranchesAsync({ ...request, projectId });
+  if (!branches.ok) return branches;
+  const branch = branches.value.find(({ name }) => name === branchName);
+  if (branch === undefined) return { ok: true, value: 'absent', diagnostics: [] };
+  const auth = await controlPlane.getAuthAsync({ ...request, projectId, branchId: branch.id });
+  return auth.ok
+    ? { ok: true, value: auth.value === null ? 'absent' : 'ready', diagnostics: [] }
+    : auth;
 }

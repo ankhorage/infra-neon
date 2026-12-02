@@ -1,9 +1,14 @@
 graph LR
   module_src_constants_infra_ts["src/constants/infra.ts"]
+  module_src_features_neon_adapters_outbound_createFetchNeonAuth_ts["src/features/neon/adapters/outbound/createFetchNeonAuth.ts"]
   module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts["src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts"]
+  module_src_features_neon_adapters_outbound_neonHttp_ts["src/features/neon/adapters/outbound/neonHttp.ts"]
   module_src_features_neon_composition_createInfraAdapter_ts["src/features/neon/composition/createInfraAdapter.ts"]
+  module_src_features_neon_composition_ensureNeonAuth_ts["src/features/neon/composition/ensureNeonAuth.ts"]
+  module_src_features_neon_composition_neonSelection_ts["src/features/neon/composition/neonSelection.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_infraAdapter_test_ts["src/infraAdapter.test.ts"]
+  module_src_neonAuth_test_ts["src/neonAuth.test.ts"]
   module_src_types_neon_ts["src/types/neon.ts"]
   export_createFetchNeonControlPlane["createFetchNeonControlPlane"]
   module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts --> export_createFetchNeonControlPlane
@@ -16,8 +21,11 @@ graph LR
   export_NeonAdapterOptions["NeonAdapterOptions"]
   module_src_types_neon_ts --> export_NeonAdapterOptions
   export_NeonAdapterOptions -.-> export_NeonControlPlane
+  export_NeonAuth["NeonAuth"]
+  module_src_types_neon_ts --> export_NeonAuth
   export_NeonControlPlane["NeonControlPlane"]
   module_src_types_neon_ts --> export_NeonControlPlane
+  export_NeonControlPlane -.-> export_NeonAuth
   export_NeonControlPlane -.-> export_NeonControlPlaneRequest
   export_NeonControlPlaneRequest["NeonControlPlaneRequest"]
   module_src_types_neon_ts --> export_NeonControlPlaneRequest

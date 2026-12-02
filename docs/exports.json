@@ -10,15 +10,11 @@
     "modulePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
     "sourceLocation": {
       "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-      "line": 13,
+      "line": 20,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "NeonControlPlane"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["NeonControlPlane"],
     "signatures": [
       {
         "label": "(fetcher?: FetchLike) => NeonControlPlane",
@@ -48,15 +44,11 @@
     "modulePath": "src/features/neon/composition/createInfraAdapter.ts",
     "sourceLocation": {
       "filePath": "src/features/neon/composition/createInfraAdapter.ts",
-      "line": 21,
+      "line": 24,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "NeonAdapterOptions"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["NeonAdapterOptions"],
     "signatures": [
       {
         "label": "(options?: NeonAdapterOptions) => InfraServiceAdapter",
@@ -89,9 +81,7 @@
       "line": 4,
       "column": 14
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
+    "exportPaths": ["src/index.ts"],
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
@@ -108,15 +98,11 @@
     "modulePath": "src/types/neon.ts",
     "sourceLocation": {
       "filePath": "src/types/neon.ts",
-      "line": 72,
+      "line": 90,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "NeonControlPlane"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["NeonControlPlane"],
     "signatures": [],
     "members": [
       {
@@ -124,6 +110,41 @@
         "kind": "property",
         "type": "NeonControlPlane | undefined",
         "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NeonAuth",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/neon.ts",
+    "sourceLocation": {
+      "filePath": "src/types/neon.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "baseUrl",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "jwksUrl",
+        "kind": "property",
+        "type": "string",
+        "required": true,
         "description": null
       }
     ],
@@ -140,15 +161,11 @@
     "modulePath": "src/types/neon.ts",
     "sourceLocation": {
       "filePath": "src/types/neon.ts",
-      "line": 19,
+      "line": 25,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "NeonControlPlaneRequest"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["NeonAuth", "NeonControlPlaneRequest"],
     "signatures": [],
     "members": [
       {
@@ -208,6 +225,20 @@
         "description": null
       },
       {
+        "name": "enableAuthAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string; readonly databaseName: string; }) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "getAuthAsync",
+        "kind": "method",
+        "type": "(request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string; }) => Promise<InfraResult<NeonAuth | null>>",
+        "required": true,
+        "description": null
+      },
+      {
         "name": "listBranchesAsync",
         "kind": "method",
         "type": "(request: NeonControlPlaneRequest & { readonly projectId: string; }) => Promise<InfraResult<readonly NeonBranch[]>>",
@@ -249,12 +280,10 @@
     "modulePath": "src/types/neon.ts",
     "sourceLocation": {
       "filePath": "src/types/neon.ts",
-      "line": 14,
+      "line": 20,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
+    "exportPaths": ["src/index.ts"],
     "relatedSymbols": [],
     "signatures": [],
     "members": [

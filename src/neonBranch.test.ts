@@ -50,6 +50,7 @@ function fakeNeon(state: FakeState) {
     }
     return Promise.resolve(
       Response.json({
+        auth_method: 'api_key_org',
         projects: [project],
         branches: state.branch === true ? [branch] : [],
         databases: state.databases ?? [],
@@ -121,7 +122,7 @@ describe('Neon branch safety', () => {
     const controlPlane = createFetchNeonControlPlane(() =>
       Promise.resolve(Response.json({ projects: [] }, { status: statuses.shift() ?? 500 })),
     );
-    const result = await controlPlane.listProjectsAsync({ token: 'private-token' });
+    const result = await controlPlane.listProjectsAsync({ token: 'private-token', orgId: 'org-a' });
     expect(result.ok).toBe(true);
     expect(statuses).toEqual([]);
   });
@@ -133,6 +134,8 @@ describe('Neon project listing', () => {
     const requests: string[] = [];
     const controlPlane = createFetchNeonControlPlane((input, init) => {
       const url = new URL(input instanceof Request ? input.url : input);
+      if (url.pathname.endsWith('/auth'))
+        return Promise.resolve(Response.json({ auth_method: 'api_key_org' }));
       requests.push(`${init?.method} ${url.search}`);
       const later = url.searchParams.get('cursor') === 'p0';
       return Promise.resolve(

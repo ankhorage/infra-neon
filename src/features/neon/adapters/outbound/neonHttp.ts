@@ -1,8 +1,13 @@
+import { setTimeout as delayAsync } from 'node:timers/promises';
+
 import type { InfraResult } from '@ankhorage/contracts/infra';
 
 import type { NeonControlPlaneRequest } from '../../../../types/neon.js';
 
 export type FetchLike = (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
+
+/** Backoff between attempts while Neon still runs operations on the project (about 50 seconds). */
+const LOCKED_RETRY_DELAYS_MS = [100, 200, 400, 800, 1600, 3200, 5000, 5000, 5000, 5000];
 
 /** Send one authenticated control-plane request while keeping token and body out of diagnostics. */
 export async function requestAsync(
@@ -28,7 +33,8 @@ export async function requestOptionalAsync(
   tolerateMissing: boolean,
 ): Promise<InfraResult<Response | null>> {
   try {
-    const response = await fetcher(`https://console.neon.tech/api/v2${path}`, {
+    const url = `https://console.neon.tech/api/v2${path}`;
+    const init: RequestInit = {
       method,
       headers: {
         authorization: `Bearer ${request.token}`,
@@ -36,13 +42,29 @@ export async function requestOptionalAsync(
       },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       ...(request.signal === undefined ? {} : { signal: request.signal }),
-    });
+    };
+    const response = await fetchUnlockedAsync(fetcher, url, init, request.signal);
     if (tolerateMissing && response.status === 404)
       return { ok: true, value: null, diagnostics: [] };
     return response.ok ? { ok: true, value: response, diagnostics: [] } : unavailable();
   } catch {
     return unavailable();
   }
+}
+
+/** Repeat a request that Neon rejected with `423 Locked`; a rejected request changed nothing. */
+async function fetchUnlockedAsync(
+  fetcher: FetchLike,
+  url: string,
+  init: RequestInit,
+  signal: AbortSignal | undefined,
+  attempt = 0,
+): Promise<Response> {
+  const response = await fetcher(url, init);
+  const delay = LOCKED_RETRY_DELAYS_MS.at(attempt);
+  if (response.status !== 423 || delay === undefined) return response;
+  await delayAsync(delay, undefined, signal === undefined ? {} : { signal });
+  return fetchUnlockedAsync(fetcher, url, init, signal, attempt + 1);
 }
 
 /** Parse untrusted JSON without surfacing provider payloads. */

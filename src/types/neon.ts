@@ -11,6 +11,11 @@ interface NeonBranch {
   readonly name: string;
 }
 
+interface NeonDatabase {
+  readonly name: string;
+  readonly ownerName: string;
+}
+
 /** Public Neon Auth endpoints of one branch; never contains credentials. */
 export interface NeonAuth {
   readonly baseUrl: string;
@@ -33,20 +38,22 @@ export interface NeonControlPlane {
   listBranchesAsync(
     request: NeonControlPlaneRequest & { readonly projectId: string },
   ): Promise<InfraResult<readonly NeonBranch[]>>;
+  /** Create a branch together with its read-write compute. */
   createBranchAsync(
     request: NeonControlPlaneRequest & { readonly projectId: string; readonly name: string },
   ): Promise<InfraResult<NeonBranch>>;
   deleteBranchAsync(
     request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string },
   ): Promise<InfraResult<null>>;
-  listDatabaseNamesAsync(
+  listDatabasesAsync(
     request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string },
-  ): Promise<InfraResult<readonly string[]>>;
+  ): Promise<InfraResult<readonly NeonDatabase[]>>;
   createDatabaseAsync(
     request: NeonControlPlaneRequest & {
       readonly projectId: string;
       readonly branchId: string;
       readonly name: string;
+      readonly ownerName: string;
     },
   ): Promise<InfraResult<null>>;
   deleteDatabaseAsync(

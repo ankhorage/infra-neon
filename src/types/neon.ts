@@ -24,6 +24,8 @@ export interface NeonAuth {
 
 export interface NeonControlPlaneRequest {
   readonly token: string;
+  /** Organization to address; resolved from the API key when omitted. */
+  readonly orgId?: string;
   readonly signal?: AbortSignal;
 }
 

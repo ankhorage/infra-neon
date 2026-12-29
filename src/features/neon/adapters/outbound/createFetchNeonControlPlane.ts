@@ -9,6 +9,7 @@ import {
   parseJsonAsync,
   requestAsync,
 } from './neonHttp.js';
+import { resolveNeonOrganizationAsync } from './resolveNeonOrganizationAsync.js';
 
 interface NeonEntity {
   readonly id?: unknown;
@@ -20,7 +21,7 @@ interface NeonEntity {
 export function createFetchNeonControlPlane(fetcher: FetchLike = fetch): NeonControlPlane {
   return {
     ...createFetchNeonAuth(fetcher),
-    listProjectsAsync: (request) => listProjectsAsync(fetcher, request),
+    listProjectsAsync: (request) => listScopedProjectsAsync(fetcher, request),
     createProjectAsync: (request) =>
       createProjectAsync(fetcher, request, request.name, request.regionId),
     deleteProjectAsync: (request) =>
@@ -58,16 +59,32 @@ export function createFetchNeonControlPlane(fetcher: FetchLike = fetch): NeonCon
   };
 }
 
+/*** List the projects of the one organization the request addresses. */
+async function listScopedProjectsAsync(
+  fetcher: FetchLike,
+  request: NeonControlPlaneRequest,
+): ReturnType<NeonControlPlane['listProjectsAsync']> {
+  const organization = await resolveNeonOrganizationAsync(fetcher, request);
+  return organization.ok ? listProjectsAsync(fetcher, request, organization.value) : organization;
+}
+
 /** List every provider project page as a narrow, non-secret response. */
 async function listProjectsAsync(
   fetcher: FetchLike,
   request: NeonControlPlaneRequest,
+  orgId: string | null,
   cursor?: string,
 ): Promise<
   InfraResult<readonly { readonly id: string; readonly name: string; readonly regionId: string }[]>
 > {
   const query = cursor === undefined ? '' : `&cursor=${encodeURIComponent(cursor)}`;
-  const response = await requestAsync(fetcher, request, `/projects?limit=400${query}`, 'GET');
+  const scope = orgId === null ? '' : `&org_id=${encodeURIComponent(orgId)}`;
+  const response = await requestAsync(
+    fetcher,
+    request,
+    `/projects?limit=400${scope}${query}`,
+    'GET',
+  );
   if (!response.ok) return response;
   const payload = await parseJsonAsync(response.value);
   if (!payload.ok || !isRecord(payload.value) || !Array.isArray(payload.value.projects))
@@ -76,14 +93,36 @@ async function listProjectsAsync(
     isProject(item) ? [{ id: item.id, name: item.name, regionId: item.region_id }] : [],
   );
   if (projects.length !== payload.value.projects.length) return invalidResponse();
+  // Neon names projects it could not load in time; acting on such a list could duplicate one.
+  if (hasUnavailableProjects(payload.value)) return incompleteProjectList();
   const { pagination } = payload.value;
   const next = isRecord(pagination) ? pagination.cursor : undefined;
   if (projects.length === 0 || typeof next !== 'string')
     return { ok: true, value: projects, diagnostics: [] };
   // A cursor that does not advance would leave the listing silently incomplete.
   if (next === cursor) return invalidResponse();
-  const rest = await listProjectsAsync(fetcher, request, next);
+  const rest = await listProjectsAsync(fetcher, request, orgId, next);
   return rest.ok ? { ok: true, value: [...projects, ...rest.value], diagnostics: [] } : rest;
+}
+
+/*** Report whether Neon withheld any project; an unreadable marker counts as withheld. */
+function hasUnavailableProjects(payload: Readonly<Record<string, unknown>>): boolean {
+  const { unavailable_project_ids: unavailable } = payload;
+  return unavailable !== undefined && !(Array.isArray(unavailable) && unavailable.length === 0);
+}
+
+/*** Return the stable failure for a project list that Neon could not fully load. */
+function incompleteProjectList(): InfraResult<never> {
+  return {
+    ok: false,
+    diagnostics: [
+      {
+        severity: 'error',
+        code: 'neon-project-list-incomplete',
+        message: 'Neon returned an incomplete project list; nothing was changed. Retry later.',
+      },
+    ],
+  };
 }
 
 /** Create one provider project from public desired-state fields. */
@@ -93,8 +132,14 @@ async function createProjectAsync(
   name: string,
   regionId: string,
 ): Promise<InfraResult<{ readonly id: string; readonly name: string; readonly regionId: string }>> {
+  const organization = await resolveNeonOrganizationAsync(fetcher, request);
+  if (!organization.ok) return organization;
   const response = await requestAsync(fetcher, request, '/projects', 'POST', {
-    project: { name, region_id: regionId },
+    project: {
+      name,
+      region_id: regionId,
+      ...(organization.value === null ? {} : { org_id: organization.value }),
+    },
   });
   if (!response.ok) return response;
   const payload = await parseJsonAsync(response.value);

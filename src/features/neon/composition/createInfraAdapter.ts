@@ -187,10 +187,15 @@ async function resolveRequestAsync(
 ): Promise<InfraResult<NeonControlPlaneRequest>> {
   const resolved = await context.credentials.resolveAsync(neon(context).project.credentials);
   const token = resolved.ok ? resolved.value.NEON_API_KEY : undefined;
+  const orgId = resolved.ok ? resolved.value.NEON_ORG_ID : undefined;
   return typeof token === 'string' && token.length > 0
     ? {
         ok: true,
-        value: { token, ...(context.signal === undefined ? {} : { signal: context.signal }) },
+        value: {
+          token,
+          ...(orgId === undefined || orgId.length === 0 ? {} : { orgId }),
+          ...(context.signal === undefined ? {} : { signal: context.signal }),
+        },
         diagnostics: [],
       }
     : failure('neon-credentials-unavailable', 'Neon control-plane credentials are unavailable.');

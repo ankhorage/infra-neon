@@ -35,11 +35,30 @@ export function createFetchNeonControlPlane(fetcher: FetchLike = fetch): NeonCon
         `/projects/${request.projectId}/branches/${request.branchId}`,
         'DELETE',
       ),
-    listDatabaseNamesAsync: (request) => listNamesAsync(fetcher, request, 'databases'),
-    createDatabaseAsync: (request) => createNamedAsync(fetcher, request, 'databases', 'database'),
+    listBranchEndpointTypesAsync: (request) => listBranchEndpointTypesAsync(fetcher, request),
+    createReadWriteEndpointAsync: (request) =>
+      emptyAsync(fetcher, request, `/projects/${request.projectId}/endpoints`, 'POST', {
+        endpoint: { branch_id: request.branchId, type: 'read_write' },
+      }),
+    listDatabasesAsync: (request) => listDatabasesAsync(fetcher, request),
+    createDatabaseAsync: (request) =>
+      emptyAsync(
+        fetcher,
+        request,
+        `/projects/${request.projectId}/branches/${request.branchId}/databases`,
+        'POST',
+        { database: { name: request.name, owner_name: request.ownerName } },
+      ),
     deleteDatabaseAsync: (request) => deleteNamedAsync(fetcher, request, 'databases'),
-    listRoleNamesAsync: (request) => listNamesAsync(fetcher, request, 'roles'),
-    createRoleAsync: (request) => createNamedAsync(fetcher, request, 'roles', 'role'),
+    listRoleNamesAsync: (request) => listRoleNamesAsync(fetcher, request),
+    createRoleAsync: (request) =>
+      emptyAsync(
+        fetcher,
+        request,
+        `/projects/${request.projectId}/branches/${request.branchId}/roles`,
+        'POST',
+        { role: { name: request.name } },
+      ),
     deleteRoleAsync: (request) => deleteNamedAsync(fetcher, request, 'roles'),
   };
 }
@@ -121,6 +140,7 @@ async function createBranchAsync(
 ): Promise<InfraResult<{ readonly id: string; readonly name: string }>> {
   const response = await requestAsync(fetcher, request, `/projects/${projectId}/branches`, 'POST', {
     branch: { name },
+    endpoints: [{ type: 'read_write' }],
   });
   if (!response.ok) return response;
   const payload = await parseJsonAsync(response.value);
@@ -133,12 +153,52 @@ async function createBranchAsync(
     : invalidResponse();
 }
 
-/** List database or role names for one branch. */
-async function listNamesAsync(
+/** List the compute types attached to one branch. */
+async function listBranchEndpointTypesAsync(
   fetcher: FetchLike,
   request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string },
-  collection: 'databases' | 'roles',
 ): Promise<InfraResult<readonly string[]>> {
+  const values = await listBranchCollectionAsync(fetcher, request, 'endpoints');
+  if (!values.ok) return values;
+  return values.value.every(isTyped)
+    ? { ok: true, value: values.value.map((value) => value.type), diagnostics: [] }
+    : invalidResponse();
+}
+
+/** List databases with their owning role. */
+async function listDatabasesAsync(
+  fetcher: FetchLike,
+  request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string },
+): Promise<InfraResult<readonly { readonly name: string; readonly ownerName: string }[]>> {
+  const values = await listBranchCollectionAsync(fetcher, request, 'databases');
+  if (!values.ok) return values;
+  return values.value.every(isDatabase)
+    ? {
+        ok: true,
+        value: values.value.map((value) => ({ name: value.name, ownerName: value.owner_name })),
+        diagnostics: [],
+      }
+    : invalidResponse();
+}
+
+/** List role names without retaining passwords or other role fields. */
+async function listRoleNamesAsync(
+  fetcher: FetchLike,
+  request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string },
+): Promise<InfraResult<readonly string[]>> {
+  const values = await listBranchCollectionAsync(fetcher, request, 'roles');
+  if (!values.ok) return values;
+  return values.value.every(isNamed)
+    ? { ok: true, value: values.value.map((value) => value.name), diagnostics: [] }
+    : invalidResponse();
+}
+
+/** Read one branch-scoped collection as untrusted values. */
+async function listBranchCollectionAsync(
+  fetcher: FetchLike,
+  request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string },
+  collection: 'databases' | 'endpoints' | 'roles',
+): Promise<InfraResult<readonly unknown[]>> {
   const response = await requestAsync(
     fetcher,
     request,
@@ -149,35 +209,11 @@ async function listNamesAsync(
   const payload = await parseJsonAsync(response.value);
   const values =
     payload.ok && isRecord(payload.value)
-      ? collection === 'databases'
-        ? payload.value.databases
-        : payload.value.roles
+      ? new Map(Object.entries(payload.value)).get(collection)
       : undefined;
-  return Array.isArray(values) && values.every(isNamed)
-    ? { ok: true, value: values.map((value) => value.name), diagnostics: [] }
+  return Array.isArray(values)
+    ? { ok: true, value: values as readonly unknown[], diagnostics: [] }
     : invalidResponse();
-}
-
-/** Create a database or role by its documented nested request body. */
-async function createNamedAsync(
-  fetcher: FetchLike,
-  request: NeonControlPlaneRequest & {
-    readonly projectId: string;
-    readonly branchId: string;
-    readonly name: string;
-  },
-  collection: 'databases' | 'roles',
-  key: 'database' | 'role',
-): Promise<InfraResult<null>> {
-  const body =
-    key === 'database' ? { database: { name: request.name } } : { role: { name: request.name } };
-  return emptyAsync(
-    fetcher,
-    request,
-    `/projects/${request.projectId}/branches/${request.branchId}/${collection}`,
-    'POST',
-    body,
-  );
 }
 
 /** Delete a database or role using a path-encoded stable name. */
@@ -232,4 +268,14 @@ function isBranch(
 /** Narrow provider database and role response fields. */
 function isNamed(value: unknown): value is { readonly name: string } {
   return isRecord(value) && typeof value.name === 'string';
+}
+/** Narrow provider compute response fields. */
+function isTyped(value: unknown): value is { readonly type: string } {
+  return isRecord(value) && typeof value.type === 'string';
+}
+/** Narrow provider database response fields. */
+function isDatabase(
+  value: unknown,
+): value is { readonly name: string; readonly owner_name: string } {
+  return isRecord(value) && typeof value.name === 'string' && typeof value.owner_name === 'string';
 }

@@ -18,6 +18,8 @@ import type {
 } from '../../../types/neon.js';
 import { createFetchNeonControlPlane } from '../adapters/outbound/createFetchNeonControlPlane.js';
 import { ensureNeonAuthAsync } from './ensureNeonAuth.js';
+import { ensureNeonBranchAsync } from './ensureNeonBranch.js';
+import { ensureNeonBranchResourcesAsync } from './ensureNeonBranchResources.js';
 import { authSelected, failure, identity, neon, resourceNames, wasOwned } from './neonSelection.js';
 
 /** Create the canonical Neon service adapter using the published Infra lifecycle boundary. */
@@ -68,18 +70,20 @@ async function reconcileNeonAsync(
   if (!request.ok) return request;
   const project = await ensureProjectAsync(controlPlane, request.value, context);
   if (!project.ok) return project;
-  const branch = await ensureBranchAsync(controlPlane, request.value, context, project.value);
+  const branch = await ensureNeonBranchAsync(
+    controlPlane,
+    request.value,
+    context,
+    project.value.id,
+  );
   if (!branch.ok) return branch;
-  const ensured =
-    branch.value === undefined
-      ? { ok: true as const, value: null, diagnostics: [] }
-      : await ensureBranchResourcesAsync(
-          controlPlane,
-          request.value,
-          context,
-          project.value.id,
-          branch.value,
-        );
+  const ensured = await ensureNeonBranchResourcesAsync(
+    controlPlane,
+    request.value,
+    context,
+    project.value.id,
+    branch.value,
+  );
   if (!ensured.ok) return ensured;
   const outputs = await ensureAuthOutputsAsync(
     controlPlane,
@@ -207,56 +211,6 @@ async function ensureProjectAsync(
   return found === undefined
     ? controlPlane.createProjectAsync({ ...request, ...neon(context).project })
     : { ok: true, value: found, diagnostics: [] };
-}
-/** Ensure the optional configured branch exists and return its provider id. */
-async function ensureBranchAsync(
-  controlPlane: NeonControlPlane,
-  request: NeonControlPlaneRequest,
-  context: InfraExecutionContext,
-  project: NeonProject,
-): Promise<InfraResult<string | undefined>> {
-  const name = neon(context).branch?.name;
-  if (name === undefined) return { ok: true, value: undefined, diagnostics: [] };
-  const branches = await controlPlane.listBranchesAsync({ ...request, projectId: project.id });
-  if (!branches.ok) return branches;
-  const found = branches.value.find((branch) => branch.name === name);
-  const branch =
-    found === undefined
-      ? await controlPlane.createBranchAsync({ ...request, projectId: project.id, name })
-      : { ok: true as const, value: found, diagnostics: [] };
-  return branch.ok ? { ok: true, value: branch.value.id, diagnostics: [] } : branch;
-}
-/** Ensure optional database and role resource names on a known branch. */
-async function ensureBranchResourcesAsync(
-  controlPlane: NeonControlPlane,
-  request: NeonControlPlaneRequest,
-  context: InfraExecutionContext,
-  projectId: string,
-  branchId: string,
-): Promise<InfraResult<null>> {
-  const selection = neon(context);
-  const databases =
-    selection.database === undefined
-      ? { ok: true as const, value: [] as readonly string[], diagnostics: [] }
-      : await controlPlane.listDatabaseNamesAsync({ ...request, projectId, branchId });
-  if (!databases.ok) return databases;
-  if (selection.database !== undefined && !databases.value.includes(selection.database.name)) {
-    const created = await controlPlane.createDatabaseAsync({
-      ...request,
-      projectId,
-      branchId,
-      name: selection.database.name,
-    });
-    if (!created.ok) return created;
-  }
-  const roles =
-    selection.role === undefined
-      ? { ok: true as const, value: [] as readonly string[], diagnostics: [] }
-      : await controlPlane.listRoleNamesAsync({ ...request, projectId, branchId });
-  if (!roles.ok) return roles;
-  return selection.role === undefined || roles.value.includes(selection.role.name)
-    ? { ok: true, value: null, diagnostics: [] }
-    : controlPlane.createRoleAsync({ ...request, projectId, branchId, name: selection.role.name });
 }
 /** Provision Neon Auth when selected and return its public endpoint outputs. */
 async function ensureAuthOutputsAsync(

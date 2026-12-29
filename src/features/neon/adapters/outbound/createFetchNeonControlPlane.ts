@@ -35,11 +35,6 @@ export function createFetchNeonControlPlane(fetcher: FetchLike = fetch): NeonCon
         `/projects/${request.projectId}/branches/${request.branchId}`,
         'DELETE',
       ),
-    listBranchEndpointTypesAsync: (request) => listBranchEndpointTypesAsync(fetcher, request),
-    createReadWriteEndpointAsync: (request) =>
-      emptyAsync(fetcher, request, `/projects/${request.projectId}/endpoints`, 'POST', {
-        endpoint: { branch_id: request.branchId, type: 'read_write' },
-      }),
     listDatabasesAsync: (request) => listDatabasesAsync(fetcher, request),
     createDatabaseAsync: (request) =>
       emptyAsync(
@@ -63,14 +58,16 @@ export function createFetchNeonControlPlane(fetcher: FetchLike = fetch): NeonCon
   };
 }
 
-/** List provider projects as a narrow, non-secret response. */
+/** List every provider project page as a narrow, non-secret response. */
 async function listProjectsAsync(
   fetcher: FetchLike,
   request: NeonControlPlaneRequest,
+  cursor?: string,
 ): Promise<
   InfraResult<readonly { readonly id: string; readonly name: string; readonly regionId: string }[]>
 > {
-  const response = await requestAsync(fetcher, request, '/projects', 'GET');
+  const query = cursor === undefined ? '' : `&cursor=${encodeURIComponent(cursor)}`;
+  const response = await requestAsync(fetcher, request, `/projects?limit=400${query}`, 'GET');
   if (!response.ok) return response;
   const payload = await parseJsonAsync(response.value);
   if (!payload.ok || !isRecord(payload.value) || !Array.isArray(payload.value.projects))
@@ -78,9 +75,15 @@ async function listProjectsAsync(
   const projects = payload.value.projects.flatMap((item) =>
     isProject(item) ? [{ id: item.id, name: item.name, regionId: item.region_id }] : [],
   );
-  return projects.length === payload.value.projects.length
-    ? { ok: true, value: projects, diagnostics: [] }
-    : invalidResponse();
+  if (projects.length !== payload.value.projects.length) return invalidResponse();
+  const { pagination } = payload.value;
+  const next = isRecord(pagination) ? pagination.cursor : undefined;
+  if (projects.length === 0 || typeof next !== 'string')
+    return { ok: true, value: projects, diagnostics: [] };
+  // A cursor that does not advance would leave the listing silently incomplete.
+  if (next === cursor) return invalidResponse();
+  const rest = await listProjectsAsync(fetcher, request, next);
+  return rest.ok ? { ok: true, value: [...projects, ...rest.value], diagnostics: [] } : rest;
 }
 
 /** Create one provider project from public desired-state fields. */
@@ -153,18 +156,6 @@ async function createBranchAsync(
     : invalidResponse();
 }
 
-/** List the compute types attached to one branch. */
-async function listBranchEndpointTypesAsync(
-  fetcher: FetchLike,
-  request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string },
-): Promise<InfraResult<readonly string[]>> {
-  const values = await listBranchCollectionAsync(fetcher, request, 'endpoints');
-  if (!values.ok) return values;
-  return values.value.every(isTyped)
-    ? { ok: true, value: values.value.map((value) => value.type), diagnostics: [] }
-    : invalidResponse();
-}
-
 /** List databases with their owning role. */
 async function listDatabasesAsync(
   fetcher: FetchLike,
@@ -197,7 +188,7 @@ async function listRoleNamesAsync(
 async function listBranchCollectionAsync(
   fetcher: FetchLike,
   request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string },
-  collection: 'databases' | 'endpoints' | 'roles',
+  collection: 'databases' | 'roles',
 ): Promise<InfraResult<readonly unknown[]>> {
   const response = await requestAsync(
     fetcher,
@@ -268,10 +259,6 @@ function isBranch(
 /** Narrow provider database and role response fields. */
 function isNamed(value: unknown): value is { readonly name: string } {
   return isRecord(value) && typeof value.name === 'string';
-}
-/** Narrow provider compute response fields. */
-function isTyped(value: unknown): value is { readonly type: string } {
-  return isRecord(value) && typeof value.type === 'string';
 }
 /** Narrow provider database response fields. */
 function isDatabase(

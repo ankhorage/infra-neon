@@ -32,7 +32,6 @@ const context = (role?: string): InfraExecutionContext => ({
 
 interface FakeState {
   readonly branch?: boolean;
-  readonly endpoints?: readonly { readonly type: string }[];
   readonly databases?: readonly { readonly name: string; readonly owner_name: string }[];
 }
 
@@ -53,7 +52,6 @@ function fakeNeon(state: FakeState) {
       Response.json({
         projects: [project],
         branches: state.branch === true ? [branch] : [],
-        endpoints: state.endpoints ?? [],
         databases: state.databases ?? [],
         roles: [],
       }),
@@ -82,14 +80,10 @@ describe('Neon branch provisioning', () => {
     ]);
   });
 
-  it('reuses the single existing owner and adds only a missing compute', async () => {
+  it('reuses the single existing owner without adding compute to an existing branch', async () => {
     const fake = fakeNeon({ branch: true, databases: [inherited] });
     await fake.adapter.reconcileAsync(context(), []);
     expect(fake.writes).toEqual([
-      {
-        path: '/projects/p1/endpoints',
-        body: { endpoint: { branch_id: 'b1', type: 'read_write' } },
-      },
       {
         path: '/projects/p1/branches/b1/databases',
         body: { database: { name: 'leads', owner_name: 'neondb_owner' } },
@@ -97,10 +91,9 @@ describe('Neon branch provisioning', () => {
     ]);
   });
 
-  it('leaves existing compute and database untouched', async () => {
+  it('leaves an existing branch and database untouched', async () => {
     const fake = fakeNeon({
       branch: true,
-      endpoints: [{ type: 'read_write' }],
       databases: [{ name: 'leads', owner_name: 'someone' }],
     });
     const result = await fake.adapter.reconcileAsync(context(), []);
@@ -113,7 +106,6 @@ describe('Neon branch safety', () => {
   it('refuses to guess between several owners', async () => {
     const fake = fakeNeon({
       branch: true,
-      endpoints: [{ type: 'read_write' }],
       databases: [inherited, { name: 'other', owner_name: 'other_owner' }],
     });
     const result = await fake.adapter.reconcileAsync(context(), []);
@@ -132,5 +124,26 @@ describe('Neon branch safety', () => {
     const result = await controlPlane.listProjectsAsync({ token: 'private-token' });
     expect(result.ok).toBe(true);
     expect(statuses).toEqual([]);
+  });
+});
+
+describe('Neon project listing', () => {
+  it('finds the requested project on a later page instead of creating a duplicate', async () => {
+    const project = (id: string, name: string) => ({ id, name, region_id: 'aws-eu-central-1' });
+    const requests: string[] = [];
+    const controlPlane = createFetchNeonControlPlane((input, init) => {
+      const url = new URL(input instanceof Request ? input.url : input);
+      requests.push(`${init?.method} ${url.search}`);
+      const later = url.searchParams.get('cursor') === 'p0';
+      return Promise.resolve(
+        Response.json({
+          projects: [later ? project('p1', 'zefix') : project('p0', 'other')],
+          ...(later ? {} : { pagination: { cursor: 'p0' } }),
+        }),
+      );
+    });
+    const result = await controlPlane.listProjectsAsync({ token: 'private-token' });
+    expect(result.ok && result.value.map(({ name }) => name)).toEqual(['other', 'zefix']);
+    expect(requests).toEqual(['GET ?limit=400', 'GET ?limit=400&cursor=p0']);
   });
 });

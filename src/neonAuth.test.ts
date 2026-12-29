@@ -41,8 +41,6 @@ function fakeControlPlane(authEnabled: boolean) {
     listBranchesAsync: () => record('branches', [{ id: 'b1', name: 'production' }]),
     createBranchAsync: () => record('createBranch', { id: 'b1', name: 'production' }),
     deleteBranchAsync: () => record('deleteBranch', null),
-    listBranchEndpointTypesAsync: () => record('endpoints', ['read_write']),
-    createReadWriteEndpointAsync: () => record('createEndpoint', null),
     listDatabasesAsync: () => record('databases', [{ name: 'leads', ownerName: 'neondb_owner' }]),
     createDatabaseAsync: () => record('createDatabase', null),
     deleteDatabaseAsync: () => record('deleteDatabase', null),

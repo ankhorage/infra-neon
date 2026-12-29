@@ -45,13 +45,6 @@ export interface NeonControlPlane {
   deleteBranchAsync(
     request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string },
   ): Promise<InfraResult<null>>;
-  listBranchEndpointTypesAsync(
-    request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string },
-  ): Promise<InfraResult<readonly string[]>>;
-  /** Add the read-write compute to a branch that has none. */
-  createReadWriteEndpointAsync(
-    request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string },
-  ): Promise<InfraResult<null>>;
   listDatabasesAsync(
     request: NeonControlPlaneRequest & { readonly projectId: string; readonly branchId: string },
   ): Promise<InfraResult<readonly NeonDatabase[]>>;

@@ -12,10 +12,15 @@ graph TD
   package__ankhorage_infra_neon -.-> module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts
   module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts --> module_src_features_neon_adapters_outbound_createFetchNeonAuth_ts
   module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts --> module_src_features_neon_adapters_outbound_neonHttp_ts
+  module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts --> module_src_features_neon_adapters_outbound_resolveNeonOrganizationAsync_ts
   module_src_features_neon_adapters_outbound_createFetchNeonControlPlane_ts --> module_src_types_neon_ts
   module_src_features_neon_adapters_outbound_neonHttp_ts["src/features/neon/adapters/outbound/neonHttp.ts"]
   package__ankhorage_infra_neon -.-> module_src_features_neon_adapters_outbound_neonHttp_ts
   module_src_features_neon_adapters_outbound_neonHttp_ts --> module_src_types_neon_ts
+  module_src_features_neon_adapters_outbound_resolveNeonOrganizationAsync_ts["src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts"]
+  package__ankhorage_infra_neon -.-> module_src_features_neon_adapters_outbound_resolveNeonOrganizationAsync_ts
+  module_src_features_neon_adapters_outbound_resolveNeonOrganizationAsync_ts --> module_src_features_neon_adapters_outbound_neonHttp_ts
+  module_src_features_neon_adapters_outbound_resolveNeonOrganizationAsync_ts --> module_src_types_neon_ts
   module_src_features_neon_composition_createInfraAdapter_ts["src/features/neon/composition/createInfraAdapter.ts"]
   package__ankhorage_infra_neon -.-> module_src_features_neon_composition_createInfraAdapter_ts
   module_src_features_neon_composition_createInfraAdapter_ts --> module_src_constants_infra_ts
@@ -48,5 +53,8 @@ graph TD
   module_src_neonBranch_test_ts["src/neonBranch.test.ts"]
   package__ankhorage_infra_neon -.-> module_src_neonBranch_test_ts
   module_src_neonBranch_test_ts --> module_src_index_ts
+  module_src_neonProjectList_test_ts["src/neonProjectList.test.ts"]
+  package__ankhorage_infra_neon -.-> module_src_neonProjectList_test_ts
+  module_src_neonProjectList_test_ts --> module_src_index_ts
   module_src_types_neon_ts["src/types/neon.ts"]
   package__ankhorage_infra_neon -.-> module_src_types_neon_ts

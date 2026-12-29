@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.3.0",
+      "value": "v0.4.0",
       "color": "cb3837"
     },
     {
@@ -76,7 +76,7 @@
       "severity": "warning",
       "message": "Exported function createFetchNeonControlPlane has no documentation description.",
       "sourcePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-      "line": 20
+      "line": 21
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -87,19 +87,28 @@
     }
   ],
   "config": null,
-  "entrypoints": ["src/index.ts"],
+  "entrypoints": [
+    "src/index.ts"
+  ],
   "modules": [
     {
       "path": "src/constants/infra.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["infraAdapterDescriptor"]
+      "exports": [
+        "infraAdapterDescriptor"
+      ]
     },
     {
       "path": "src/features/neon/adapters/outbound/createFetchNeonAuth.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/features/neon/adapters/outbound/neonHttp.ts", "src/types/neon.ts"],
-      "exports": ["createFetchNeonAuth"]
+      "dependencies": [
+        "src/features/neon/adapters/outbound/neonHttp.ts",
+        "src/types/neon.ts"
+      ],
+      "exports": [
+        "createFetchNeonAuth"
+      ]
     },
     {
       "path": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
@@ -107,14 +116,19 @@
       "dependencies": [
         "src/features/neon/adapters/outbound/createFetchNeonAuth.ts",
         "src/features/neon/adapters/outbound/neonHttp.ts",
+        "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts",
         "src/types/neon.ts"
       ],
-      "exports": ["createFetchNeonControlPlane"]
+      "exports": [
+        "createFetchNeonControlPlane"
+      ]
     },
     {
       "path": "src/features/neon/adapters/outbound/neonHttp.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/neon.ts"],
+      "dependencies": [
+        "src/types/neon.ts"
+      ],
       "exports": [
         "FetchLike",
         "invalidResponse",
@@ -122,6 +136,17 @@
         "parseJsonAsync",
         "requestAsync",
         "requestOptionalAsync"
+      ]
+    },
+    {
+      "path": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/neon/adapters/outbound/neonHttp.ts",
+        "src/types/neon.ts"
+      ],
+      "exports": [
+        "resolveNeonOrganizationAsync"
       ]
     },
     {
@@ -136,31 +161,54 @@
         "src/features/neon/composition/neonSelection.ts",
         "src/types/neon.ts"
       ],
-      "exports": ["createInfraAdapter"]
+      "exports": [
+        "createInfraAdapter"
+      ]
     },
     {
       "path": "src/features/neon/composition/ensureNeonAuth.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/neon.ts"],
-      "exports": ["ensureNeonAuthAsync"]
+      "dependencies": [
+        "src/types/neon.ts"
+      ],
+      "exports": [
+        "ensureNeonAuthAsync"
+      ]
     },
     {
       "path": "src/features/neon/composition/ensureNeonBranch.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/features/neon/composition/neonSelection.ts", "src/types/neon.ts"],
-      "exports": ["ensureNeonBranchAsync"]
+      "dependencies": [
+        "src/features/neon/composition/neonSelection.ts",
+        "src/types/neon.ts"
+      ],
+      "exports": [
+        "ensureNeonBranchAsync"
+      ]
     },
     {
       "path": "src/features/neon/composition/ensureNeonBranchResources.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/features/neon/composition/neonSelection.ts", "src/types/neon.ts"],
-      "exports": ["ensureNeonBranchResourcesAsync"]
+      "dependencies": [
+        "src/features/neon/composition/neonSelection.ts",
+        "src/types/neon.ts"
+      ],
+      "exports": [
+        "ensureNeonBranchResourcesAsync"
+      ]
     },
     {
       "path": "src/features/neon/composition/neonSelection.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["authSelected", "failure", "identity", "neon", "resourceNames", "wasOwned"]
+      "exports": [
+        "authSelected",
+        "failure",
+        "identity",
+        "neon",
+        "resourceNames",
+        "wasOwned"
+      ]
     },
     {
       "path": "src/index.ts",
@@ -179,19 +227,33 @@
     {
       "path": "src/infraAdapter.test.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/index.ts"],
+      "dependencies": [
+        "src/index.ts"
+      ],
       "exports": []
     },
     {
       "path": "src/neonAuth.test.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/index.ts"],
+      "dependencies": [
+        "src/index.ts"
+      ],
       "exports": []
     },
     {
       "path": "src/neonBranch.test.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/index.ts"],
+      "dependencies": [
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/neonProjectList.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
       "exports": []
     },
     {
@@ -219,11 +281,15 @@
       "modulePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 20,
+        "line": 21,
         "column": 1
       },
-      "exportPaths": ["src/index.ts"],
-      "relatedSymbols": ["NeonControlPlane"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NeonControlPlane"
+      ],
       "signatures": [
         {
           "label": "(fetcher?: FetchLike) => NeonControlPlane",
@@ -256,8 +322,12 @@
         "line": 26,
         "column": 1
       },
-      "exportPaths": ["src/index.ts"],
-      "relatedSymbols": ["NeonAdapterOptions"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NeonAdapterOptions"
+      ],
       "signatures": [
         {
           "label": "(options?: NeonAdapterOptions) => InfraServiceAdapter",
@@ -290,7 +360,9 @@
         "line": 4,
         "column": 14
       },
-      "exportPaths": ["src/index.ts"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
@@ -307,11 +379,15 @@
       "modulePath": "src/types/neon.ts",
       "sourceLocation": {
         "filePath": "src/types/neon.ts",
-        "line": 97,
+        "line": 99,
         "column": 1
       },
-      "exportPaths": ["src/index.ts"],
-      "relatedSymbols": ["NeonControlPlane"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NeonControlPlane"
+      ],
       "signatures": [],
       "members": [
         {
@@ -338,7 +414,9 @@
         "line": 20,
         "column": 1
       },
-      "exportPaths": ["src/index.ts"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -370,11 +448,16 @@
       "modulePath": "src/types/neon.ts",
       "sourceLocation": {
         "filePath": "src/types/neon.ts",
-        "line": 30,
+        "line": 32,
         "column": 1
       },
-      "exportPaths": ["src/index.ts"],
-      "relatedSymbols": ["NeonAuth", "NeonControlPlaneRequest"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NeonAuth",
+        "NeonControlPlaneRequest"
+      ],
       "signatures": [],
       "members": [
         {
@@ -492,10 +575,19 @@
         "line": 25,
         "column": 1
       },
-      "exportPaths": ["src/index.ts"],
+      "exportPaths": [
+        "src/index.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
+        {
+          "name": "orgId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "signal",
           "kind": "property",
@@ -545,7 +637,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 20,
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "listScopedProjectsAsync",
+      "description": "List the projects of the one organization the request addresses.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
+        "line": 63,
         "column": 1
       }
     },
@@ -556,7 +659,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 62,
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasUnavailableProjects",
+      "description": "Report whether Neon withheld any project; an unreadable marker counts as withheld.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
+        "line": 109,
+        "column": 1
+      }
+    },
+    {
+      "name": "incompleteProjectList",
+      "description": "Return the stable failure for a project list that Neon could not fully load.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
+        "line": 115,
         "column": 1
       }
     },
@@ -567,7 +692,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 90,
+        "line": 129,
         "column": 1
       }
     },
@@ -578,7 +703,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 115,
+        "line": 160,
         "column": 1
       }
     },
@@ -589,7 +714,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 138,
+        "line": 183,
         "column": 1
       }
     },
@@ -600,7 +725,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 160,
+        "line": 205,
         "column": 1
       }
     },
@@ -611,7 +736,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 176,
+        "line": 221,
         "column": 1
       }
     },
@@ -622,7 +747,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 188,
+        "line": 233,
         "column": 1
       }
     },
@@ -633,7 +758,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 211,
+        "line": 256,
         "column": 1
       }
     },
@@ -644,7 +769,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 229,
+        "line": 274,
         "column": 1
       }
     },
@@ -655,7 +780,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 241,
+        "line": 286,
         "column": 1
       }
     },
@@ -666,7 +791,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 254,
+        "line": 299,
         "column": 1
       }
     },
@@ -677,7 +802,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 260,
+        "line": 305,
         "column": 1
       }
     },
@@ -688,7 +813,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
-        "line": 264,
+        "line": 309,
         "column": 1
       }
     },
@@ -766,6 +891,28 @@
       "sourceLocation": {
         "filePath": "src/features/neon/adapters/outbound/neonHttp.ts",
         "line": 96,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveNeonOrganizationAsync",
+      "description": "Resolve the organization that project listing and creation must address. A configured\norganization wins and an organization API key implies its own (`null`). A personal key is only\naccepted when it belongs to exactly one organization.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "readJsonAsync",
+      "description": "Read one control-plane object without surfacing provider payloads.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts",
+        "line": 50,
         "column": 1
       }
     },
@@ -853,7 +1000,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/composition/createInfraAdapter.ts",
-        "line": 199,
+        "line": 204,
         "column": 1
       }
     },
@@ -864,7 +1011,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/composition/createInfraAdapter.ts",
-        "line": 216,
+        "line": 221,
         "column": 1
       }
     },
@@ -875,7 +1022,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/neon/composition/createInfraAdapter.ts",
-        "line": 235,
+        "line": 240,
         "column": 1
       }
     },
@@ -1095,8 +1242,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/neonBranch.test.ts",
-        "line": 132,
+        "line": 133,
         "column": 11
+      }
+    },
+    {
+      "name": "fakeNeon",
+      "description": "Answer control-plane paths from a fixed table and record every call.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/neonProjectList.test.ts",
+        "line": 8,
+        "column": 1
       }
     }
   ],
@@ -1154,6 +1312,11 @@
         "fromPath": "src/neonBranch.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "src/neonBranch.test.ts"
+      },
+      {
+        "fromPath": "src/neonProjectList.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/neonProjectList.test.ts"
       },
       {
         "fromPath": "src/features/neon/composition/createInfraAdapter.ts",
@@ -1241,9 +1404,24 @@
         "sourcePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts"
       },
       {
+        "fromPath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
+        "toPath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts",
+        "sourcePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts"
+      },
+      {
         "fromPath": "src/features/neon/adapters/outbound/neonHttp.ts",
         "toPath": "src/types/neon.ts",
         "sourcePath": "src/features/neon/adapters/outbound/neonHttp.ts"
+      },
+      {
+        "fromPath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts",
+        "toPath": "src/types/neon.ts",
+        "sourcePath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts"
+      },
+      {
+        "fromPath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts",
+        "toPath": "src/features/neon/adapters/outbound/neonHttp.ts",
+        "sourcePath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts"
       }
     ],
     "calls": [
@@ -1522,6 +1700,48 @@
         "toSymbol": "project",
         "callExpression": "project",
         "sourcePath": "src/neonBranch.test.ts"
+      },
+      {
+        "fromSymbol": "fakeNeon",
+        "toSymbol": "createFetchNeonControlPlane",
+        "callExpression": "createFetchNeonControlPlane",
+        "sourcePath": "src/neonProjectList.test.ts"
+      },
+      {
+        "fromSymbol": "src/neonProjectList.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/neonProjectList.test.ts"
+      },
+      {
+        "fromSymbol": "src/neonProjectList.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/neonProjectList.test.ts"
+      },
+      {
+        "fromSymbol": "src/neonProjectList.test.ts",
+        "toSymbol": "fakeNeon",
+        "callExpression": "fakeNeon",
+        "sourcePath": "src/neonProjectList.test.ts"
+      },
+      {
+        "fromSymbol": "src/neonProjectList.test.ts",
+        "toSymbol": "listProjectsAsync",
+        "callExpression": "controlPlane.listProjectsAsync",
+        "sourcePath": "src/neonProjectList.test.ts"
+      },
+      {
+        "fromSymbol": "src/neonProjectList.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/neonProjectList.test.ts"
+      },
+      {
+        "fromSymbol": "src/neonProjectList.test.ts",
+        "toSymbol": "createProjectAsync",
+        "callExpression": "controlPlane.createProjectAsync",
+        "sourcePath": "src/neonProjectList.test.ts"
       },
       {
         "fromSymbol": "createInfraAdapter",
@@ -1897,8 +2117,8 @@
       },
       {
         "fromSymbol": "listProjectsAsync",
-        "toSymbol": "listProjectsAsync",
-        "callExpression": "listProjectsAsync",
+        "toSymbol": "listScopedProjectsAsync",
+        "callExpression": "listScopedProjectsAsync",
         "sourcePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts"
       },
       {
@@ -1968,6 +2188,18 @@
         "sourcePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts"
       },
       {
+        "fromSymbol": "listScopedProjectsAsync",
+        "toSymbol": "resolveNeonOrganizationAsync",
+        "callExpression": "resolveNeonOrganizationAsync",
+        "sourcePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts"
+      },
+      {
+        "fromSymbol": "listScopedProjectsAsync",
+        "toSymbol": "listProjectsAsync",
+        "callExpression": "listProjectsAsync",
+        "sourcePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts"
+      },
+      {
         "fromSymbol": "listProjectsAsync",
         "toSymbol": "requestAsync",
         "callExpression": "requestAsync",
@@ -1995,6 +2227,30 @@
         "fromSymbol": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts",
         "toSymbol": "isProject",
         "callExpression": "isProject",
+        "sourcePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts"
+      },
+      {
+        "fromSymbol": "listProjectsAsync",
+        "toSymbol": "hasUnavailableProjects",
+        "callExpression": "hasUnavailableProjects",
+        "sourcePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts"
+      },
+      {
+        "fromSymbol": "listProjectsAsync",
+        "toSymbol": "incompleteProjectList",
+        "callExpression": "incompleteProjectList",
+        "sourcePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts"
+      },
+      {
+        "fromSymbol": "listProjectsAsync",
+        "toSymbol": "listProjectsAsync",
+        "callExpression": "listProjectsAsync",
+        "sourcePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts"
+      },
+      {
+        "fromSymbol": "createProjectAsync",
+        "toSymbol": "resolveNeonOrganizationAsync",
+        "callExpression": "resolveNeonOrganizationAsync",
         "sourcePath": "src/features/neon/adapters/outbound/createFetchNeonControlPlane.ts"
       },
       {
@@ -2218,6 +2474,48 @@
         "toSymbol": "invalidResponse",
         "callExpression": "invalidResponse",
         "sourcePath": "src/features/neon/adapters/outbound/neonHttp.ts"
+      },
+      {
+        "fromSymbol": "resolveNeonOrganizationAsync",
+        "toSymbol": "readJsonAsync",
+        "callExpression": "readJsonAsync",
+        "sourcePath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveNeonOrganizationAsync",
+        "toSymbol": "invalidResponse",
+        "callExpression": "invalidResponse",
+        "sourcePath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveNeonOrganizationAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts"
+      },
+      {
+        "fromSymbol": "readJsonAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "requestAsync",
+        "sourcePath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts"
+      },
+      {
+        "fromSymbol": "readJsonAsync",
+        "toSymbol": "parseJsonAsync",
+        "callExpression": "parseJsonAsync",
+        "sourcePath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts"
+      },
+      {
+        "fromSymbol": "readJsonAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts"
+      },
+      {
+        "fromSymbol": "readJsonAsync",
+        "toSymbol": "invalidResponse",
+        "callExpression": "invalidResponse",
+        "sourcePath": "src/features/neon/adapters/outbound/resolveNeonOrganizationAsync.ts"
       }
     ],
     "typeReferences": [
